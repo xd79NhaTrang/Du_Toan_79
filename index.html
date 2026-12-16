@@ -52,9 +52,20 @@
             <p class="text-[11px] text-slate-400 font-medium">Tra cứu nhanh trên điện thoại</p>
           </div>
         </div>
-        <span id="headerCount" class="px-2.5 py-1 rounded-full bg-slate-800 text-orange-400 text-xs font-bold border border-slate-700">
-          24 mục
-        </span>
+        <div class="flex items-center gap-1.5 sm:gap-2">
+          <span id="headerCount" class="hidden sm:inline-block px-2.5 py-1 rounded-full bg-slate-800 text-orange-400 text-xs font-bold border border-slate-700">
+            24 mục
+          </span>
+          <a
+            href="https://xd79nhatrang.github.io/Quan-ly-link/"
+            class="px-2.5 sm:px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 active:scale-95 text-white text-[11px] sm:text-xs font-bold border border-slate-700 flex items-center gap-1.5 shadow-xs transition shrink-0"
+          >
+            <svg class="w-3.5 h-3.5 text-[#EA580C]" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span>VỀ TRANG CHỦ</span>
+          </a>
+        </div>
       </div>
 
       <!-- DẢI CHIPS LỌC THEO NHÓM (HIỆN Ở TAB ĐỊNH MỨC) -->
@@ -124,8 +135,8 @@
           </button>
         </div>
 
-        <!-- Danh sách kết quả tìm kiếm công tác (chạm vào là thêm ngay vào Dự toán) -->
-        <div id="estimateSearchResults" class="space-y-1.5 max-h-72 overflow-y-auto pt-1">
+        <!-- Danh sách kết quả tìm kiếm công tác (ẩn khi ô tìm kiếm trống, hiện khi gõ từ khóa) -->
+        <div id="estimateSearchResults" class="hidden space-y-1.5 max-h-72 overflow-y-auto pt-1">
           <!-- Render động bằng JS -->
         </div>
       </div>
@@ -1875,7 +1886,15 @@
       const container = document.getElementById('estimateSearchResults');
       if (!container) return;
 
-      const results = matchWorkItemsByQuery(searchQuery, false);
+      const trimmedQuery = (searchQuery || '').trim();
+      if (!trimmedQuery) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      const results = matchWorkItemsByQuery(trimmedQuery, false);
 
       if (results.length === 0) {
         container.innerHTML = `
