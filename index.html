@@ -1008,98 +1008,403 @@
     let expandedUid = null;
     let collapsedEstimateIds = {};
     let itemQuantities = {};
-// ... existing code ... -->
-    function toggleEstimateItemExpand(id) {
+    let selectedSteelDia = 'd10';
+    let steelQty = 1;
+    let modalCallback = null;
+
+    function loadPrices() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_PRICES));
+        const merged = JSON.parse(JSON.stringify(DEFAULT_PRICES));
+        if (saved && typeof saved === 'object') {
+          for (const k in saved) {
+            if (merged[k] && typeof saved[k].price === 'number') {
+              merged[k].price = saved[k].price;
+            } else if (!merged[k] && saved[k] && saved[k].isCustom) {
+              merged[k] = saved[k];
+            }
+          }
+        }
+        return merged;
+      } catch (e) {
+        return JSON.parse(JSON.stringify(DEFAULT_PRICES));
+      }
+    }
+
+    function savePrices() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PRICES, JSON.stringify(prices));
+      } catch (e) {}
+    }
+
+    function loadCart() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_CART));
+        return Array.isArray(saved) ? saved : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart));
+      } catch (e) {}
+      updateCartBadge();
+    }
+
+    function loadCustomWorks() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY_CUSTOM_WORKS));
+        if (Array.isArray(saved)) {
+          saved.slice().reverse().forEach(w => {
+            if (!WORK_ITEMS.some(existing => existing.uid === w.uid)) {
+              WORK_ITEMS.unshift({ ...w, isCustom: true });
+            }
+          });
+        }
+      } catch (e) {}
+    }
+
+    function saveCustomWorks() {
+      try {
+        const customOnly = WORK_ITEMS.filter(w => w.isCustom);
+        localStorage.setItem(STORAGE_KEY_CUSTOM_WORKS, JSON.stringify(customOnly));
+      } catch (e) {}
+    }
+
+    let prices = loadPrices();
+    let cart = loadCart();
+    loadCustomWorks();
+
+    function formatNumber(num, maxDec = 2) {
+      if (num === null || num === undefined || isNaN(num)) return '0';
+      const rounded = Math.round(num * Math.pow(10, maxDec)) / Math.pow(10, maxDec);
+      return rounded.toLocaleString('vi-VN', { maximumFractionDigits: maxDec });
+    }
+
+    function formatMoney(num) {
+      if (num === null || num === undefined || isNaN(num)) return '0 đ';
+      return Math.round(num).toLocaleString('vi-VN') + ' đ';
+    }
+
+    function removeVietnameseTones(str) {
+      if (!str) return '';
+      return str
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase();
+    }
+
+    function normalizeSearchString(str) {
+      return removeVietnameseTones(str)
+        .replace(/(\d+)\s*[x×]\s*(\d+)/gi, '$1*$2')
+        .replace(/(\d+)\s*[x×]\s*(\d+)/gi, '$1*$2')
+        .replace(/[,;()\-_/]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function getWorkUnitPrice(item) {
+      if (!item || item.type === 'steel') return null;
+      return item.materials.reduce((sum, m) => {
+        const uPrice = prices[m.priceKey]?.price || 0;
+        return sum + m.norm * uPrice;
+      }, 0);
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const text = document.getElementById('toastText');
+      if (!toast || !text) return;
+      text.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    function openConfirmModal(title, msg, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = msg;
+      modalCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      modalCallback = null;
+    }
+
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      if (typeof modalCallback === 'function') modalCallback();
+      closeModal();
+    });
+
+    function updateHeaderTotalCount() {
+      const summaryEl = document.getElementById('resultSummary');
+      if (summaryEl && selectedGroup === 'Tất cả') {
+        summaryEl.textContent = `Hiển thị tất cả ${WORK_ITEMS.length} hạng mục`;
+      }
+    }
+
+    function updateCartBadge() {
+      const count = cart.length;
+      const estBadge = document.getElementById('estimateBadge');
+      const cartBadge = document.getElementById('cartBadge');
+      if (estBadge) {
+        estBadge.textContent = count;
+        estBadge.classList.toggle('hidden', count === 0);
+      }
+      if (cartBadge) {
+        cartBadge.textContent = count;
+        cartBadge.classList.toggle('hidden', count === 0);
+      }
+    }
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.getElementById('tabEstimate').classList.toggle('hidden', tab !== 'estimate');
+      document.getElementById('tabLookup').classList.toggle('hidden', tab !== 'lookup');
+      document.getElementById('tabSummary').classList.toggle('hidden', tab !== 'summary');
+      document.getElementById('tabPrices').classList.toggle('hidden', tab !== 'prices');
+      document.getElementById('groupChipsContainer').classList.toggle('hidden', tab !== 'lookup');
+
+      const navMap = {
+        estimate: ['navEstimate', 'navIndicatorEstimate'],
+        lookup: ['navLookup', 'navIndicatorLookup'],
+        summary: ['navSummary', 'navIndicatorSummary'],
+        prices: ['navPrices', 'navIndicatorPrices']
+      };
+
+      Object.entries(navMap).forEach(([key, [btnId, indId]]) => {
+        const isCurrent = key === tab;
+        const btn = document.getElementById(btnId);
+        const ind = document.getElementById(indId);
+        if (btn) {
+          btn.classList.toggle('text-[#0F172A]', isCurrent);
+          btn.classList.toggle('font-bold', isCurrent);
+          btn.classList.toggle('text-slate-500', !isCurrent);
+          btn.classList.toggle('font-medium', !isCurrent);
+        }
+        if (ind) ind.classList.toggle('hidden', !isCurrent);
+      });
+
+      if (tab === 'estimate') renderEstimateTab();
+      if (tab === 'lookup') renderWorkList(false);
+      if (tab === 'summary') renderSummaryTab();
+      if (tab === 'prices') renderBasePricesTab();
+    }
+
+    function renderGroupChips() {
+      const container = document.getElementById('groupChips');
+      if (!container) return;
+      container.innerHTML = GROUPS.map(g => {
+        const active = g === selectedGroup;
+        return `
+          <button
+            type="button"
+            onclick="selectGroup('${g}')"
+            class="shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+              active
+                ? 'bg-[#EA580C] text-white shadow-xs'
+                : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+            }"
+          >${g}</button>
+        `;
+      }).join('');
+    }
+
+    function selectGroup(group) {
+      selectedGroup = group;
+      renderGroupChips();
+      renderWorkList(false);
+    }
+
+    function resetFilters() {
+      selectedGroup = 'Tất cả';
+      renderGroupChips();
+      renderWorkList(false);
+    }
+
+    function applyQuickSearch(text) {
+      searchQuery = text;
+      const input = document.getElementById('searchInput');
+      if (input) input.value = text;
+      document.getElementById('clearSearchBtn')?.classList.remove('hidden');
+      renderEstimateSearchResults();
+    }
+
+    function getFilteredWorksByQuery(rawQuery) {
+      const normQ = normalizeSearchString(rawQuery);
+      if (!normQ) return [];
+      const tokens = normQ.split(' ').filter(Boolean);
+      return WORK_ITEMS.filter(item => {
+        const haystack = normalizeSearchString(
+          `${item.code} ${item.name} ${item.group} ${item.materials.map(m => m.name).join(' ')}`
+        );
+        return tokens.every(t => haystack.includes(t));
+      });
+    }
+
+    function renderEstimateSearchResults() {
+      const container = document.getElementById('estimateSearchResults');
+      if (!container) return;
+      const trimmed = (searchQuery || '').trim();
+      if (!trimmed) {
+        container.innerHTML = '';
+        container.classList.add('hidden');
+        return;
+      }
+
+      const matches = getFilteredWorksByQuery(trimmed);
+      container.classList.remove('hidden');
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="p-3 text-center text-xs text-slate-500 bg-slate-50 rounded-xl border border-slate-200">
+            Không tìm thấy công tác nào khớp với "<b>${trimmed}</b>".
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = matches.map(item => {
+        const unitPrice = item.type === 'steel'
+          ? (prices['steel_d10']?.price || 0)
+          : (getWorkUnitPrice(item) || 0);
+        return `
+          <button
+            type="button"
+            onclick="quickAddWorkToEstimate('${item.uid}')"
+            class="w-full text-left p-2.5 rounded-xl bg-slate-50 hover:bg-orange-50 active:scale-[0.99] border border-slate-200 hover:border-orange-300 flex items-center justify-between gap-2.5 transition"
+          >
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 bg-[#0F172A] text-white text-[10px] font-bold rounded">${item.code}</span>
+                <span class="text-[10px] font-semibold text-slate-500">${item.group}</span>
+              </div>
+              <div class="text-xs font-bold text-slate-900 mt-1 truncate">${item.name}</div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-extrabold text-[#EA580C]">${formatMoney(unitPrice)}</div>
+              <div class="text-[10px] text-slate-400">/${item.unit} • <span class="text-[#0F172A] font-bold">+ Chọn</span></div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function quickAddWorkToEstimate(uid) {
+      const item = WORK_ITEMS.find(i => i.uid === uid);
+      if (!item) return;
+
+      if (item.type === 'steel') {
+        const spec = STEEL_SPECS.find(s => s.dia === selectedSteelDia) || STEEL_SPECS[2];
+        const existing = cart.find(c => c.type === 'steel' && c.dia === spec.dia);
+        if (existing) {
+          existing.qty = Math.round((existing.qty + 1) * 1000) / 1000;
+          delete collapsedEstimateIds[existing.id];
+        } else {
+          const newId = 'cart_steel_' + spec.dia + '_' + Date.now();
+          cart.push({
+            id: newId,
+            type: 'steel',
+            dia: spec.dia,
+            priceKey: spec.priceKey,
+            code: `CT_${spec.dia}`,
+            name: `Vật tư cốt thép ${spec.dia}${spec.weightPerBar ? ` (11.7m ≈ ${spec.weightPerBar}kg/cây)` : ''}`,
+            unit: spec.unit,
+            weightPerBar: spec.weightPerBar,
+            qty: 1
+          });
+        }
+      } else {
+        const existing = cart.find(c => c.type === 'standard' && c.uid === uid);
+        if (existing) {
+          existing.qty = Math.round((existing.qty + 1) * 10000) / 10000;
+          delete collapsedEstimateIds[existing.id];
+        } else {
+          cart.push({
+            id: 'cart_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+            type: 'standard',
+            uid: item.uid,
+            code: item.code,
+            name: item.name,
+            unit: item.unit,
+            qty: 1
+          });
+        }
+      }
+
+      saveCart();
+      renderEstimateTab();
+      showToast(`Đã thêm [${item.code}] vào Dự toán`);
+    }
+
+    function updateEstimateItemQty(id, rawVal) {
+      const entry = cart.find(c => c.id === id);
+      if (!entry) return;
+      const parsed = parseFloat(rawVal);
+      entry.qty = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+      saveCart();
+      renderEstimateWorksOnly();
+    }
+
+    function deltaEstimateItemQty(id, delta) {
+      const entry = cart.find(c => c.id === id);
+      if (!entry) return;
+      const curr = parseFloat(entry.qty) || 0;
+      entry.qty = Math.max(0, Math.round((curr + delta) * 10000) / 10000);
+      saveCart();
+      renderEstimateWorksOnly();
+    }
+
+    function toggleEstimateWorkBreakdown(id) {
       if (collapsedEstimateIds[id]) {
         delete collapsedEstimateIds[id];
       } else {
         collapsedEstimateIds[id] = true;
       }
-      renderEstimateTab();
-    }
-
-    function renderEstimateMaterialBreakdown(entry) {
-// ... existing code ... -->
-    function renderEstimateWorksOnly() {
-      const { grandTotal, works } = computeAggregatedData();
-      document.getElementById('estimateGrandTotal').textContent = formatMoney(grandTotal);
-      document.getElementById('estimateWorkCount').textContent = `${works.length} hạng mục trong bảng dự toán`;
-
-      works.forEach(w => {
-        const subEl = document.getElementById(`est-line-total-${w.id}`);
-        if (subEl) subEl.textContent = formatMoney(w.totalCost);
-      });
-
-      cart.forEach(entry => {
-        if (!collapsedEstimateIds[entry.id]) {
-          const detailContainer = document.getElementById(`est-detail-${entry.id}`);
-          if (detailContainer) {
-            detailContainer.innerHTML = renderEstimateMaterialBreakdown(entry);
-          }
-        }
-      });
+      renderEstimateWorksOnly();
     }
 
     function renderEstimateTab() {
-      renderEstimateSearchResults();
-
       const { grandTotal, works } = computeAggregatedData();
+      const hasItems = works.length > 0;
+
       document.getElementById('estimateGrandTotal').textContent = formatMoney(grandTotal);
       document.getElementById('estimateWorkCount').textContent = `${works.length} hạng mục trong bảng dự toán`;
 
-      const hasItems = works.length > 0;
-      document.getElementById('btnClearEstimate').classList.toggle('hidden', !hasItems);
       document.getElementById('btnViewMaterialsFromEst').classList.toggle('hidden', !hasItems);
+      document.getElementById('btnClearEstimate').classList.toggle('hidden', !hasItems);
       document.getElementById('estimateListBox').classList.toggle('hidden', !hasItems);
       document.getElementById('emptyEstimateState').classList.toggle('hidden', hasItems);
 
       if (!hasItems) return;
 
-      document.getElementById('estimateWorksList').innerHTML = cart.map((entry, idx) => {
-        let unitPrice = 0;
-        let code = entry.code;
-        let name = entry.name;
-        let unit = entry.unit;
-
-        if (entry.type === 'standard') {
-          const item = WORK_ITEMS.find(i => i.uid === entry.uid);
-          if (!item) return '';
-          unitPrice = getWorkUnitPrice(item) || 0;
-          code = item.code;
-          name = item.name;
-          unit = item.unit;
-        } else if (entry.type === 'steel') {
-          unitPrice = prices[entry.priceKey]?.price || 0;
-        }
-
-        const lineTotal = (parseFloat(entry.qty) || 0) * unitPrice;
-        const isExpanded = !collapsedEstimateIds[entry.id];
-
+      document.getElementById('estimateWorksList').innerHTML = works.map((w, idx) => {
+        const entry = cart.find(c => c.id === w.id);
+        const isCollapsed = !!collapsedEstimateIds[w.id];
         return `
-          <div class="p-3.5 space-y-2.5 transition ${isExpanded ? 'bg-orange-50/20' : ''}">
-            <div
-              onclick="toggleEstimateItemExpand('${entry.id}')"
-              class="flex items-start justify-between gap-2.5 cursor-pointer active:opacity-80"
-            >
+          <div class="p-3.5 space-y-2.5 bg-white">
+            <div class="flex items-start justify-between gap-2">
               <div class="flex-1 min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
                   <span class="text-xs font-extrabold text-slate-400">#${idx + 1}</span>
-                  <span class="px-2 py-0.5 bg-[#0F172A] text-white text-[10px] font-bold rounded">${code}</span>
-                  <span class="text-[11px] font-semibold text-slate-500">Đơn giá: ${formatMoney(unitPrice)}/${unit}</span>
+                  <span class="px-2 py-0.5 bg-[#0F172A] text-white text-[10px] font-bold rounded">${w.code}</span>
+                  <span class="text-[11px] font-semibold text-slate-500">Đơn giá: ${formatMoney(w.unitPrice)}/${w.unit}</span>
                 </div>
-                <div class="text-xs sm:text-sm font-bold text-slate-900 mt-1 leading-snug">${name}</div>
-                <div class="mt-1 inline-flex items-center gap-1 text-[11px] font-bold ${isExpanded ? 'text-[#EA580C]' : 'text-slate-500'}">
-                  <span>${isExpanded ? 'Thu gọn chi tiết vật tư' : 'Hiện chi tiết vật tư'}</span>
-                  <svg class="w-3.5 h-3.5 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-[#EA580C]' : ''}" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-                  </svg>
-                </div>
+                <h3 class="font-bold text-slate-900 text-xs sm:text-sm mt-1 leading-snug">${w.name}</h3>
               </div>
               <button
                 type="button"
-                onclick="event.stopPropagation(); removeCartItem('${entry.id}')"
+                onclick="removeCartItem('${w.id}')"
                 class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition shrink-0"
-                aria-label="Xóa khỏi dự toán"
+                aria-label="Xóa công tác"
               >
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -1107,44 +1412,336 @@
               </button>
             </div>
 
-            ${entry.type === 'steel' ? `
-              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
-                <span class="text-[10px] font-bold text-slate-500 shrink-0">Loại thép:</span>
-                ${STEEL_SPECS.map(s => `
-                  <button
-                    type="button"
-                    onclick="changeEstimateSteelDia('${entry.id}', '${s.dia}')"
-                    class="px-2 py-1 rounded text-[11px] font-bold border transition ${
-                      s.dia === entry.dia ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-slate-50 text-slate-700 border-slate-200'
-                    }"
-                  >${s.dia}</button>
-                `).join('')}
-              </div>
-            ` : ''}
-
-            <div class="flex items-center justify-between gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200/80">
+            <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 flex items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
-                <span class="text-[11px] font-bold text-slate-600">KL (${unit}):</span>
-                <button type="button" onclick="deltaEstimateItemQty('${entry.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 active:scale-95">-</button>
+                <span class="text-xs font-bold text-slate-600">KL (${w.unit}):</span>
+                <button
+                  type="button"
+                  onclick="deltaEstimateItemQty('${w.id}', -1)"
+                  class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-extrabold text-slate-700 active:scale-95 transition"
+                >-</button>
                 <input
                   type="number"
                   inputmode="decimal"
                   step="any"
                   min="0"
-                  value="${entry.qty}"
-                  oninput="updateEstimateItemQty('${entry.id}', this.value)"
-                  onchange="renderEstimateTab()"
-                  class="w-20 px-2 py-1 bg-white border border-slate-300 rounded-lg text-center text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
+                  value="${w.qty}"
+                  oninput="updateEstimateItemQty('${w.id}', this.value)"
+                  class="w-16 sm:w-20 px-1.5 py-1.5 bg-white border border-slate-300 rounded-lg text-center text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
                 />
-                <button type="button" onclick="deltaEstimateItemQty('${entry.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 active:scale-95">+</button>
+                <button
+                  type="button"
+                  onclick="deltaEstimateItemQty('${w.id}', 1)"
+                  class="w-8 h-8 rounded-lg bg-white border border-slate-300 font-extrabold text-slate-700 active:scale-95 transition"
+                >+</button>
               </div>
-              <div class="text-right">
-                <div class="text-[10px] text-slate-400">Thành tiền</div>
-                <div id="est-line-total-${entry.id}" class="text-sm font-extrabold text-[#EA580C]">${formatMoney(lineTotal)}</div>
+              <div class="text-right shrink-0">
+                <div class="text-[10px] font-semibold text-slate-400">Thành tiền</div>
+                <div id="est-line-total-${w.id}" class="text-sm sm:text-base font-extrabold text-[#EA580C]">${formatMoney(w.totalCost)}</div>
               </div>
             </div>
 
-            ${isExpanded ? `<div id="est-detail-${entry.id}">${renderEstimateMaterialBreakdown(entry)}</div>` : ''}
+            <div class="flex items-center justify-between pt-0.5">
+              <button
+                type="button"
+                onclick="toggleEstimateWorkBreakdown('${w.id}')"
+                class="text-[11px] font-bold text-[#0F172A] hover:text-[#EA580C] flex items-center gap-1 transition"
+              >
+                <span>${isCollapsed ? '▸ Hiện chi tiết vật tư' : '▾ Ẩn chi tiết vật tư'}</span>
+              </button>
+            </div>
+
+            <div id="est-breakdown-${w.id}" class="${isCollapsed ? 'hidden' : ''}">
+              ${entry ? renderEstimateMaterialBreakdown(entry) : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderEstimateWorksOnly() {
+      const { grandTotal, works } = computeAggregatedData();
+      document.getElementById('estimateGrandTotal').textContent = formatMoney(grandTotal);
+
+      works.forEach(w => {
+        const totalEl = document.getElementById(`est-line-total-${w.id}`);
+        if (totalEl) totalEl.textContent = formatMoney(w.totalCost);
+
+        const entry = cart.find(c => c.id === w.id);
+        const breakdownEl = document.getElementById(`est-breakdown-${w.id}`);
+        if (breakdownEl && entry) {
+          breakdownEl.innerHTML = renderEstimateMaterialBreakdown(entry);
+        }
+      });
+    }
+
+    function renderEstimateMaterialBreakdown(entry) {
+      const qty = parseFloat(entry.qty) || 0;
+
+      if (entry.type === 'steel') {
+        const pObj = prices[entry.priceKey];
+        const uPrice = pObj?.price || 0;
+        const totalCost = qty * uPrice;
+        const weightInfo = entry.weightPerBar
+          ? ` <span class="text-indigo-700 font-bold">(≈ ${formatNumber(qty * entry.weightPerBar, 1)} kg)</span>`
+          : '';
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden expand-content">
+            <div class="px-3 py-1.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-600">
+              <span>Chi tiết vật tư cốt thép</span>
+              <span>Số lượng / Thành tiền</span>
+            </div>
+            <div class="px-3 py-2 flex items-center justify-between gap-2 text-xs">
+              <div class="flex-1 min-w-0">
+                <div class="font-bold text-slate-800 truncate">${pObj?.name || entry.name}</div>
+                <div class="text-[11px] text-slate-500">Đơn giá: ${formatNumber(uPrice, 0)} đ/${entry.unit}${weightInfo}</div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="font-extrabold text-[#0F172A]">${formatNumber(qty, 3)} <span class="font-semibold text-slate-500">${entry.unit}</span></div>
+                <div class="text-[11px] font-bold text-[#EA580C]">${formatMoney(totalCost)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      const item = WORK_ITEMS.find(i => i.uid === entry.uid);
+      if (!item || !item.materials || item.materials.length === 0) return '';
+
+      return `
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden expand-content">
+          <div class="px-3 py-1.5 bg-slate-100/80 border-b border-slate-200 flex items-center justify-between text-[10px] font-extrabold uppercase tracking-wider text-slate-600">
+            <span>Phân tích vật tư (KL: ${formatNumber(qty, 3)} ${item.unit})</span>
+            <span>Hao phí / Thành tiền</span>
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${item.materials.map(m => {
+              const pObj = prices[m.priceKey];
+              const uPrice = pObj?.price || 0;
+              const matQty = m.norm * qty;
+              const matCost = matQty * uPrice;
+              const bagHint = m.priceKey === 'xi' ? ` <span class="text-amber-700 font-bold">(≈ ${formatNumber(matQty / 50, 1)} bao)</span>` : '';
+              return `
+                <div class="px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                  <div class="flex-1 min-w-0">
+                    <div class="font-bold text-slate-800 truncate">${m.name}</div>
+                    <div class="text-[11px] text-slate-500">
+                      ĐM: ${formatNumber(m.norm, 4)} ${m.unit} × ${formatNumber(uPrice, 0)}đ${bagHint}
+                    </div>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <div class="font-extrabold text-[#0F172A]">${formatNumber(matQty, 3)} <span class="font-semibold text-slate-500">${m.unit}</span></div>
+                    <div class="text-[11px] font-bold text-[#EA580C]">${formatMoney(matCost)}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleLookupExpand(uid) {
+      expandedUid = expandedUid === uid ? null : uid;
+      if (expandedUid && !itemQuantities[expandedUid]) {
+        itemQuantities[expandedUid] = 1;
+      }
+      renderWorkList(false);
+    }
+
+    function updateLookupQty(uid, val) {
+      const parsed = parseFloat(val);
+      itemQuantities[uid] = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+      renderWorkList(false);
+    }
+
+    function deltaLookupQty(uid, delta) {
+      const curr = parseFloat(itemQuantities[uid]) || 0;
+      itemQuantities[uid] = Math.max(0, Math.round((curr + delta) * 1000) / 1000);
+      renderWorkList(false);
+    }
+
+    function selectLookupSteelDia(dia) {
+      selectedSteelDia = dia;
+      renderWorkList(false);
+    }
+
+    function updateLookupSteelQty(val) {
+      const parsed = parseFloat(val);
+      steelQty = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+      renderWorkList(false);
+    }
+
+    function renderWorkList() {
+      const listEl = document.getElementById('itemsList');
+      const emptyEl = document.getElementById('emptyState');
+      const summaryEl = document.getElementById('resultSummary');
+      if (!listEl) return;
+
+      const filtered = WORK_ITEMS.filter(item =>
+        selectedGroup === 'Tất cả' ? true : item.group === selectedGroup
+      );
+
+      if (summaryEl) {
+        summaryEl.textContent = selectedGroup === 'Tất cả'
+          ? `Hiển thị tất cả ${filtered.length} hạng mục`
+          : `Nhóm "${selectedGroup}": ${filtered.length} hạng mục`;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl?.classList.remove('hidden');
+        return;
+      }
+      emptyEl?.classList.add('hidden');
+
+      listEl.innerHTML = filtered.map(item => {
+        const isExpanded = expandedUid === item.uid;
+        const unitPrice = item.type === 'steel'
+          ? (prices[`steel_${selectedSteelDia}`]?.price || 0)
+          : (getWorkUnitPrice(item) || 0);
+        const qty = itemQuantities[item.uid] !== undefined ? itemQuantities[item.uid] : 1;
+
+        let expandedHtml = '';
+        if (isExpanded) {
+          if (item.type === 'steel') {
+            const spec = STEEL_SPECS.find(s => s.dia === selectedSteelDia) || STEEL_SPECS[2];
+            const sPrice = prices[spec.priceKey]?.price || 0;
+            const sTotal = (parseFloat(steelQty) || 0) * sPrice;
+            const sKg = spec.weightPerBar ? (parseFloat(steelQty) || 0) * spec.weightPerBar : null;
+
+            expandedHtml = `
+              <div class="px-4 pb-4 pt-2 border-t border-slate-100 bg-slate-50/70 space-y-3 expand-content">
+                <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                  ${STEEL_SPECS.map(s => `
+                    <button
+                      type="button"
+                      onclick="selectLookupSteelDia('${s.dia}')"
+                      class="px-2.5 py-1.5 rounded-lg text-xs font-bold border transition ${
+                        s.dia === selectedSteelDia ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-white text-slate-700 border-slate-200'
+                      }"
+                    >${s.dia}</button>
+                  `).join('')}
+                </div>
+                <div class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between">
+                  <span>${spec.note}</span>
+                  <span class="font-extrabold text-[#EA580C]">${formatMoney(sPrice)}/${spec.unit}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-slate-600">SL (${spec.unit}):</span>
+                    <input
+                      type="number"
+                      inputmode="decimal"
+                      step="any"
+                      min="0"
+                      value="${steelQty}"
+                      onchange="updateLookupSteelQty(this.value)"
+                      class="w-20 px-2 py-1.5 bg-slate-50 border border-slate-300 rounded-lg text-center text-sm font-extrabold"
+                    />
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[11px] text-slate-500">${sKg !== null ? `≈ ${formatNumber(sKg, 1)} kg` : 'Thành tiền'}</div>
+                    <div class="text-sm font-extrabold text-[#EA580C]">${formatMoney(sTotal)}</div>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="addSteelToCart()"
+                  class="w-full py-2.5 px-4 bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-xs transition"
+                >
+                  + Thêm thép ${spec.dia} vào Dự toán
+                </button>
+              </div>
+            `;
+          } else {
+            const lineTotal = (parseFloat(qty) || 0) * unitPrice;
+            expandedHtml = `
+              <div class="px-4 pb-4 pt-2.5 border-t border-slate-100 bg-slate-50/70 space-y-3 expand-content">
+                <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-slate-200">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-slate-600">KL (${item.unit}):</span>
+                    <button type="button" onclick="deltaLookupQty('${item.uid}', -1)" class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-300 font-bold">-</button>
+                    <input
+                      type="number"
+                      inputmode="decimal"
+                      step="any"
+                      min="0"
+                      value="${qty}"
+                      onchange="updateLookupQty('${item.uid}', this.value)"
+                      class="w-16 px-1.5 py-1 bg-slate-50 border border-slate-300 rounded-lg text-center text-sm font-extrabold"
+                    />
+                    <button type="button" onclick="deltaLookupQty('${item.uid}', 1)" class="w-7 h-7 rounded-lg bg-slate-100 border border-slate-300 font-bold">+</button>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-[10px] text-slate-400">Thành tiền</div>
+                    <div class="text-sm font-extrabold text-[#EA580C]">${formatMoney(lineTotal)}</div>
+                  </div>
+                </div>
+
+                <div class="bg-white rounded-xl border border-slate-200 divide-y divide-slate-100 overflow-hidden">
+                  ${item.materials.map(m => {
+                    const uPrice = prices[m.priceKey]?.price || 0;
+                    const mQty = m.norm * (parseFloat(qty) || 0);
+                    const mCost = mQty * uPrice;
+                    return `
+                      <div class="px-3 py-2 flex items-center justify-between gap-2 text-xs">
+                        <div class="flex-1 min-w-0">
+                          <div class="font-bold text-slate-800 truncate">${m.name}</div>
+                          <div class="text-[11px] text-slate-500">ĐM: ${formatNumber(m.norm, 4)} ${m.unit} × ${formatNumber(uPrice, 0)}đ</div>
+                        </div>
+                        <div class="text-right shrink-0">
+                          <div class="font-extrabold text-[#0F172A]">${formatNumber(mQty, 3)} ${m.unit}</div>
+                          <div class="text-[11px] font-bold text-[#EA580C]">${formatMoney(mCost)}</div>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+
+                <div class="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onclick="addStandardWorkToCart('${item.uid}')"
+                    class="flex-1 py-2.5 px-4 bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-xs rounded-xl shadow-xs transition"
+                  >
+                    + Thêm vào Dự toán
+                  </button>
+                  ${item.isCustom ? `
+                    <button
+                      type="button"
+                      onclick="deleteCustomWork('${item.uid}')"
+                      class="py-2.5 px-3 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold text-xs rounded-xl border border-rose-200 transition"
+                    >
+                      Xóa
+                    </button>
+                  ` : ''}
+                </div>
+              </div>
+            `;
+          }
+        }
+
+        return `
+          <div class="bg-white rounded-2xl shadow-xs border ${isExpanded ? 'border-[#EA580C]' : 'border-slate-200'} overflow-hidden transition">
+            <div
+              onclick="toggleLookupExpand('${item.uid}')"
+              class="p-3.5 flex items-start justify-between gap-3 cursor-pointer active:bg-slate-50"
+            >
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2 py-0.5 bg-[#0F172A] text-white text-[10px] font-bold rounded">${item.code}</span>
+                  <span class="text-[11px] font-semibold text-slate-500">${item.group}</span>
+                  ${item.isCustom ? `<span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-800 text-[10px] font-bold rounded">Tự thêm</span>` : ''}
+                </div>
+                <h3 class="font-bold text-slate-900 text-xs sm:text-sm mt-1 leading-snug">${item.name}</h3>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-sm font-extrabold text-[#EA580C]">${formatMoney(unitPrice)}</div>
+                <div class="text-[11px] font-semibold text-slate-400">/${item.unit}</div>
+              </div>
+            </div>
+            ${expandedHtml}
           </div>
         `;
       }).join('');
