@@ -140,51 +140,11 @@
           <div class="flex items-center gap-1.5">
             <button
               type="button"
-              onclick="switchTab('summary')"
-              id="btnViewMaterialsFromEst"
-              class="hidden px-3 py-2 bg-[#EA580C] hover:bg-orange-600 rounded-xl text-xs font-bold text-white shadow-xs active:scale-95 transition"
+              onclick="exportReportImage('estimate')"
+              class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold rounded-lg active:scale-95 transition flex items-center gap-1"
             >
-              Xem VT gộp
-            </button>
-            <button
-              type="button"
-              onclick="confirmClearCart()"
-              id="btnClearEstimate"
-              class="hidden px-2.5 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-xs font-semibold text-white border border-white/15 active:scale-95 transition"
-            >
-              Xóa hết
-            </button>
-          </div>
-        </div>
-        <div class="mt-2.5 pt-2.5 border-t border-white/15 flex items-center justify-between text-xs text-slate-300">
-          <span id="estimateWorkCount">0 hạng mục trong bảng dự toán</span>
-          <span class="text-orange-300 font-semibold">Tự động cập nhật đơn giá</span>
-        </div>
-      </div>
-
-      <!-- Bảng các hạng mục đã chọn vào Dự toán -->
-      <div id="estimateListBox" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 flex-wrap">
-          <h2 class="font-bold text-slate-800 text-xs sm:text-sm uppercase tracking-wide flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#EA580C]"></span>
-            <span>Bảng chi tiết công tác Dự toán</span>
-          </h2>
-          <div class="flex items-center gap-1.5">
-            <button
-              type="button"
-              id="btnExpandAllEst"
-              onclick="setAllEstimateBreakdowns(true)"
-              class="px-2 py-1 bg-[#EA580C] text-white text-[11px] font-bold rounded-lg active:scale-95 transition"
-            >
-              Hiện chi tiết
-            </button>
-            <button
-              type="button"
-              id="btnCollapseAllEst"
-              onclick="setAllEstimateBreakdowns(false)"
-              class="px-2 py-1 bg-white text-slate-700 border border-slate-300 text-[11px] font-bold rounded-lg active:scale-95 transition"
-            >
-              Ẩn chi tiết
+              <span>🖼️</span>
+              <span>Xuất ảnh</span>
             </button>
             <button
               type="button"
@@ -254,25 +214,25 @@
             id="btnClearCart"
             class="hidden px-3 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-xs font-semibold text-white border border-white/15 active:scale-95 transition"
           >
-            Xóa hết
-          </button>
-        </div>
-        <div class="mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-slate-300">
-          <span id="summaryWorkCount">0 công tác đã chọn</span>
-          <span id="summaryMatCount">0 loại vật tư gộp</span>
-        </div>
-      </div>
-
-      <!-- Nút sao chép báo cáo Zalo -->
-      <div id="summaryActions" class="hidden grid grid-cols-1 gap-2.5">
+      <!-- Nút sao chép báo cáo Zalo & Xuất ảnh -->
+      <div id="summaryActions" class="hidden grid grid-cols-2 gap-2.5">
         <button
-          onclick="copySummaryReport()"
-          class="w-full py-3.5 px-4 bg-[#EA580C] hover:bg-orange-600 active:scale-[0.99] text-white font-bold text-sm rounded-2xl shadow-sm flex items-center justify-center gap-2 transition"
+          type="button"
+          onclick="exportReportImage('materials')"
+          class="w-full py-3.5 px-3 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-bold text-xs sm:text-sm rounded-2xl shadow-sm flex items-center justify-center gap-1.5 transition"
         >
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <span>🖼️</span>
+          <span>Xuất ảnh Vật tư</span>
+        </button>
+        <button
+          type="button"
+          onclick="copySummaryReport()"
+          class="w-full py-3.5 px-3 bg-[#EA580C] hover:bg-orange-600 active:scale-[0.99] text-white font-bold text-xs sm:text-sm rounded-2xl shadow-sm flex items-center justify-center gap-1.5 transition"
+        >
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
           </svg>
-          <span>Sao chép bảng tổng hợp gửi Zalo</span>
+          <span>Chép gửi Zalo</span>
         </button>
       </div>
 
@@ -374,36 +334,36 @@
             📲
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-sm">Sao lưu &amp; Chuyển sang điện thoại mới</h3>
-            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
-              Lưu toàn bộ <b>đơn giá đã sửa, vật tư &amp; công tác tự thêm</b> thành tệp <code class="font-mono text-slate-700 bg-slate-100 px-1 rounded">.json</code> để gửi qua Zalo hoặc lưu vào máy.
-            </p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button
-            type="button"
-            onclick="downloadBackupFile()"
-            class="py-3 px-3 bg-[#0F172A] hover:bg-slate-800 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs flex items-center justify-center gap-2 transition"
-          >
-            <span>⬇️</span>
-            <span>Lưu tệp JSON</span>
-          </button>
-
-          <button
-            type="button"
-            onclick="openRestoreModal()"
-            class="py-3 px-3 bg-orange-50 hover:bg-orange-100 active:scale-95 text-[#EA580C] font-bold text-xs sm:text-sm rounded-xl border border-orange-200 flex items-center justify-center gap-2 transition"
-          >
-            <span>📂</span>
-            <span>Mở tệp khôi phục</span>
-          </button>
-        </div>
+  <!-- MODAL XEM TRƯỚC & TẢI ẢNH XUẤT RA (DỰ TOÁN / VẬT TƯ) -->
+  <div id="imagePreviewModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl p-4 shadow-2xl border border-slate-100 expand-content max-h-[92vh] flex flex-col">
+      <div class="flex items-center justify-between pb-2.5 border-b border-slate-100 shrink-0">
+        <h3 id="imagePreviewTitle" class="font-extrabold text-slate-900 text-sm sm:text-base flex items-center gap-1.5">
+          <span>🖼️</span>
+          <span>Ảnh Bảng Dự Toán</span>
+        </h3>
+        <button type="button" onclick="closeImagePreviewModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
-    </section>
 
-  </main>
+      <p class="text-[11px] text-slate-500 mt-2 shrink-0">
+        Trên điện thoại: bấm <b>Tải ảnh PNG</b> hoặc <b>nhấn giữ trực tiếp vào ảnh</b> bên dưới để lưu vào Album / gửi Zalo.
+      </p>
+
+      <div class="mt-2.5 overflow-y-auto flex-1 bg-slate-100 rounded-xl p-2 border border-slate-200">
+        <img id="exportedPreviewImg" alt="Bảng xuất ảnh" class="w-full h-auto rounded-lg shadow-xs bg-white" />
+      </div>
+
+      <div class="mt-3 grid grid-cols-2 gap-2.5 shrink-0">
+        <button type="button" onclick="closeImagePreviewModal()" class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs sm:text-sm rounded-xl transition">
+          Đóng
+        </button>
+        <button type="button" id="btnDownloadExportedImg" onclick="triggerDownloadExportedImage()" class="py-2.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm rounded-xl shadow-sm flex items-center justify-center gap-1.5 transition">
+          <span>⬇️</span>
+          <span>Tải ảnh PNG</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL KHÔI PHỤC DỮ LIỆU TRÊN ĐIỆN THOẠI MỚI -->
   <div id="restoreModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
@@ -1989,6 +1949,218 @@
         showToast('Không thể sao chép tự động');
       }
       document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 7B. XUẤT ẢNH PNG SẮC NÉT CHO DỰ TOÁN HOẶC VẬT TƯ (CANVAS RETINA 2X)
+    // =========================================================================
+    let currentExportedDataUrl = '';
+    let currentExportedFileName = 'XD79_BaoGia.png';
+
+    function wrapCanvasText(ctx, text, maxWidth) {
+      const words = String(text || '').split(' ');
+      const lines = [];
+      let current = '';
+      words.forEach(w => {
+        const test = current ? current + ' ' + w : w;
+        if (ctx.measureText(test).width > maxWidth && current) {
+          lines.push(current);
+          current = w;
+        } else {
+          current = test;
+        }
+      });
+      if (current) lines.push(current);
+      return lines.length ? lines : [''];
+    }
+
+    function exportReportImage(mode) {
+      const { grandTotal, works, materials } = computeAggregatedData();
+      if (works.length === 0) {
+        showToast('Bảng dự toán đang trống, chưa có dữ liệu để xuất ảnh!');
+        return;
+      }
+
+      const isMaterialMode = mode === 'materials';
+      const titleText = isMaterialMode ? 'BẢNG TỔNG HỢP VẬT TƯ CẦN GỌI' : 'BẢNG CHI TIẾT DỰ TOÁN CÔNG TRÌNH';
+      const now = new Date();
+      const dateLabel = `Ngày xuất: ${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+
+      const width = 820;
+      const scale = 2;
+      const pad = 32;
+      const contentW = width - pad * 2;
+
+      const measureCanvas = document.createElement('canvas');
+      const mCtx = measureCanvas.getContext('2d');
+      mCtx.font = 'bold 21px Inter, sans-serif';
+
+      const rows = isMaterialMode
+        ? materials.map((m, idx) => {
+            const bagNote = m.code === 'xi'
+              ? ` (≈ ${formatNumber(m.totalQty / 50, 2)} bao 50kg)`
+              : (m.totalWeightKg ? ` (≈ ${formatNumber(m.totalWeightKg, 1)} kg)` : '');
+            return {
+              stt: idx + 1,
+              title: m.name,
+              sub: `Tổng SL: ${formatNumber(m.totalQty, 3)} ${m.unit}${bagNote} • ĐG: ${formatMoney(m.unitPrice)}`,
+              total: formatMoney(m.totalMoney),
+              lines: wrapCanvasText(mCtx, `${idx + 1}. ${m.name}`, contentW - 210)
+            };
+          })
+        : works.map((w, idx) => ({
+            stt: idx + 1,
+            title: `[${w.code}] ${w.name}`,
+            sub: `KL: ${formatNumber(w.qty, 3)} ${w.unit} × Đơn giá: ${formatMoney(w.unitPrice)}`,
+            total: formatMoney(w.lineTotal),
+            lines: wrapCanvasText(mCtx, `${idx + 1}. [${w.code}] ${w.name}`, contentW - 210)
+          }));
+
+      const headerH = 148;
+      const tableHeaderH = 44;
+      let rowsTotalH = 0;
+      rows.forEach(r => {
+        r.rowH = Math.max(74, r.lines.length * 28 + 38);
+        rowsTotalH += r.rowH;
+      });
+      const footerH = 136;
+      const height = headerH + tableHeaderH + rowsTotalH + footerH;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = width * scale;
+      canvas.height = height * scale;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(scale, scale);
+
+      // Nền trắng tổng thể
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, width, height);
+
+      // Banner Header Navy
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, 0, width, headerH);
+
+      // Thanh nhấn Cam bên trái
+      ctx.fillStyle = '#EA580C';
+      ctx.fillRect(0, 0, 10, headerH);
+
+      ctx.fillStyle = '#FB923C';
+      ctx.font = 'bold 16px Inter, sans-serif';
+      ctx.fillText('APP DỰ TOÁN 79 • XD79 NHA TRANG', pad, 42);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 28px Inter, sans-serif';
+      ctx.fillText(titleText, pad, 82);
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '500 16px Inter, sans-serif';
+      ctx.fillText(`${dateLabel}  •  Số lượng: ${rows.length} mục`, pad, 116);
+
+      // Tiêu đề bảng
+      let y = headerH;
+      ctx.fillStyle = '#F1F5F9';
+      ctx.fillRect(0, y, width, tableHeaderH);
+      ctx.strokeStyle = '#CBD5E1';
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(0, y + tableHeaderH);
+      ctx.lineTo(width, y + tableHeaderH);
+      ctx.stroke();
+
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 15px Inter, sans-serif';
+      ctx.textAlign = 'left';
+      ctx.fillText(isMaterialMode ? 'TÊN VẬT TƯ & KHỐI LƯỢNG' : 'NỘI DUNG CÔNG TÁC & KHỐI LƯỢNG', pad, y + 28);
+      ctx.textAlign = 'right';
+      ctx.fillText('THÀNH TIỀN', width - pad, y + 28);
+
+      // Vẽ từng dòng
+      y += tableHeaderH;
+      rows.forEach((r, idx) => {
+        if (idx % 2 === 1) {
+          ctx.fillStyle = '#F8FAFC';
+          ctx.fillRect(0, y, width, r.rowH);
+        }
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 20px Inter, sans-serif';
+        r.lines.forEach((line, lIdx) => {
+          ctx.fillText(line, pad, y + 30 + lIdx * 27);
+        });
+
+        const subY = y + 30 + r.lines.length * 27 + 2;
+        ctx.fillStyle = '#475569';
+        ctx.font = '500 16px Inter, sans-serif';
+        ctx.fillText(r.sub, pad, subY);
+
+        ctx.textAlign = 'right';
+        ctx.fillStyle = '#EA580C';
+        ctx.font = '800 21px Inter, sans-serif';
+        ctx.fillText(r.total, width - pad, y + 34);
+
+        ctx.strokeStyle = '#E2E8F0';
+        ctx.beginPath();
+        ctx.moveTo(pad, y + r.rowH);
+        ctx.lineTo(width - pad, y + r.rowH);
+        ctx.stroke();
+
+        y += r.rowH;
+      });
+
+      // Khối tổng cộng cuối bảng
+      ctx.fillStyle = '#FFF7ED';
+      ctx.fillRect(0, y, width, 84);
+      ctx.strokeStyle = '#FDBA74';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(0, y);
+      ctx.lineTo(width, y);
+      ctx.stroke();
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#0F172A';
+      ctx.font = '800 20px Inter, sans-serif';
+      ctx.fillText(isMaterialMode ? 'TỔNG CHI PHÍ VẬT TƯ:' : 'TỔNG CỘNG GIÁ TRỊ DỰ TOÁN:', pad, y + 50);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#EA580C';
+      ctx.font = '900 28px Inter, sans-serif';
+      ctx.fillText(formatMoney(grandTotal), width - pad, y + 52);
+
+      // Chân trang
+      y += 84;
+      ctx.fillStyle = '#0F172A';
+      ctx.fillRect(0, y, width, 52);
+      ctx.textAlign = 'center';
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '500 14px Inter, sans-serif';
+      ctx.fillText('Xuất tự động từ APP DỰ TOÁN 79 • Đơn giá cập nhật theo bảng giá hiện hành', width / 2, y + 31);
+
+      currentExportedDataUrl = canvas.toDataURL('image/png');
+      const dStr = now.toISOString().slice(0, 10);
+      currentExportedFileName = isMaterialMode
+        ? `XD79_VatTu_${dStr}.png`
+        : `XD79_DuToan_${dStr}.png`;
+
+      document.getElementById('imagePreviewTitle').innerHTML = `<span>🖼️</span><span>${isMaterialMode ? 'Ảnh Bảng Tổng Hợp Vật Tư' : 'Ảnh Bảng Dự Toán'}</span>`;
+      document.getElementById('exportedPreviewImg').src = currentExportedDataUrl;
+      document.getElementById('imagePreviewModal').classList.remove('hidden');
+    }
+
+    function closeImagePreviewModal() {
+      document.getElementById('imagePreviewModal').classList.add('hidden');
+    }
+
+    function triggerDownloadExportedImage() {
+      if (!currentExportedDataUrl) return;
+      const a = document.createElement('a');
+      a.href = currentExportedDataUrl;
+      a.download = currentExportedFileName;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('Đã tải ảnh PNG về điện thoại!');
     }
 
     // =========================================================================
