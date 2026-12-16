@@ -137,7 +137,55 @@
             <p class="text-[11px] text-orange-400 font-bold uppercase tracking-wider">Tổng giá trị Dự toán</p>
             <p id="estimateGrandTotal" class="text-2xl sm:text-3xl font-extrabold mt-1 tracking-tight">0 đ</p>
           </div>
-          <div class="flex items-center gap-1.5">
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              id="btnViewMaterialsFromEst"
+              onclick="switchTab('summary')"
+              class="hidden px-3 py-2 bg-[#EA580C] hover:bg-orange-600 rounded-xl text-xs font-bold text-white shadow-xs active:scale-95 transition"
+            >
+              Tổng hợp VT →
+            </button>
+            <button
+              type="button"
+              id="btnClearEstimate"
+              onclick="confirmClearCart()"
+              class="hidden px-2.5 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-xs font-semibold text-white border border-white/15 active:scale-95 transition"
+            >
+              Xóa
+            </button>
+          </div>
+        </div>
+        <div class="mt-2 pt-2 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+          <span id="estimateWorkCount">0 hạng mục trong bảng dự toán</span>
+          <span>Đơn giá cập nhật tự động</span>
+        </div>
+      </div>
+
+      <!-- Bảng chi tiết công tác Dự toán -->
+      <div id="estimateListBox" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-3.5 py-2.5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2 flex-wrap">
+          <h2 class="font-bold text-slate-800 text-xs sm:text-sm flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#EA580C]"></span>
+            <span>BẢNG CHI TIẾT CÔNG TÁC DỰ TOÁN</span>
+          </h2>
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <button
+              type="button"
+              id="btnExpandAllEst"
+              onclick="setAllEstimateBreakdowns(true)"
+              class="px-2 py-1 bg-[#EA580C] text-white text-[11px] font-bold rounded-lg active:scale-95 transition"
+            >
+              Hiện chi tiết
+            </button>
+            <button
+              type="button"
+              id="btnCollapseAllEst"
+              onclick="setAllEstimateBreakdowns(false)"
+              class="px-2 py-1 bg-white text-slate-700 border border-slate-300 text-[11px] font-bold rounded-lg active:scale-95 transition"
+            >
+              Ẩn chi tiết
+            </button>
             <button
               type="button"
               onclick="exportReportImage('estimate')"
@@ -162,7 +210,7 @@
 
       <!-- Trạng thái bảng Dự toán chưa có hạng mục -->
       <div id="emptyEstimateState" class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-200">
-        <div class="w-12 h-12 rounded-2xl bg-orange-50 text-[#EA580C] flex items-center justify-center mx-auto mb-2.5 text-xl">📐</div>
+        <div class="w-12 h-12 rounded-2xl bg-orange-50 text-[#EA580C] flex items-center justify-center mx-auto mb-2.5 text-xl">💰</div>
         <h3 class="font-bold text-slate-800 text-sm sm:text-base">Bảng Dự toán đang trống</h3>
         <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto leading-relaxed">
           Gõ tên công tác vào ô tìm kiếm phía trên, sau đó chạm vào công tác muốn chọn để thêm ngay vào bảng Dự toán.
@@ -214,6 +262,15 @@
             id="btnClearCart"
             class="hidden px-3 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-xs font-semibold text-white border border-white/15 active:scale-95 transition"
           >
+            Xóa tất cả
+          </button>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-white/10 flex items-center justify-between text-xs text-slate-300">
+          <span id="summaryWorkCount">0 công tác đã chọn</span>
+          <span id="summaryMatCount">0 loại vật tư gộp</span>
+        </div>
+      </div>
+
       <!-- Nút sao chép báo cáo Zalo & Xuất ảnh -->
       <div id="summaryActions" class="hidden grid grid-cols-2 gap-2.5">
         <button
@@ -334,6 +391,35 @@
             📲
           </div>
           <div>
+            <h3 class="font-bold text-slate-900 text-sm">Sao lưu &amp; Chuyển dữ liệu sang máy mới</h3>
+            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+              Tải tệp sao lưu <b>.json</b> chứa toàn bộ đơn giá đã sửa và công tác tự thêm để lưu lên Zalo/Drive hoặc nạp sang điện thoại khác.
+            </p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="downloadBackupFile()"
+            class="py-2.5 px-3 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-bold text-xs rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition"
+          >
+            <span>⬇️</span>
+            <span>Lưu tệp JSON</span>
+          </button>
+          <button
+            type="button"
+            onclick="openRestoreModal()"
+            class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-800 font-bold text-xs rounded-xl border border-slate-300 flex items-center justify-center gap-1.5 transition"
+          >
+            <span>📂</span>
+            <span>Mở tệp khôi phục</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
   <!-- MODAL XEM TRƯỚC & TẢI ẢNH XUẤT RA (DỰ TOÁN / VẬT TƯ) -->
   <div id="imagePreviewModal" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
     <div class="bg-white w-full max-w-lg rounded-2xl p-4 shadow-2xl border border-slate-100 expand-content max-h-[92vh] flex flex-col">
