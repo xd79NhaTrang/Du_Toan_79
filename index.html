@@ -1,0 +1,2754 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>XD79 • Tra Cứu Định Mức &amp; Vật Tư</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .expand-content {
+      animation: slideUpFade 0.18s ease-out;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 pb-24 select-none sm:select-auto">
+
+  <!-- HEADER CỐ ĐỊNH PHÍA TRÊN -->
+  <header class="sticky top-0 z-40 bg-[#0F172A] text-white shadow-md border-b border-slate-800">
+    <div class="max-w-xl mx-auto px-3.5 py-3">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#EA580C] text-white font-black text-sm flex items-center justify-center shadow-sm tracking-tight">
+            XD79
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight leading-tight">
+              ĐỊNH MỨC &amp; DỰ TOÁN
+            </h1>
+            <p class="text-[11px] text-slate-400 font-medium">Tra cứu nhanh trên điện thoại</p>
+          </div>
+        </div>
+        <span id="headerCount" class="px-2.5 py-1 rounded-full bg-slate-800 text-orange-400 text-xs font-bold border border-slate-700">
+          24 mục
+        </span>
+      </div>
+
+      <!-- DẢI CHIPS LỌC THEO NHÓM (HIỆN Ở TAB ĐỊNH MỨC) -->
+      <div id="groupChipsContainer" class="hidden mt-3">
+        <div id="groupChips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+          <!-- Render động bằng JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- NỘI DUNG CHÍNH -->
+  <main class="max-w-xl mx-auto px-3.5 pt-3.5">
+
+    <!-- TAB 1: DỰ TOÁN (TÌM KIẾM & CHỌN CÔNG TÁC VÀO BẢNG DỰ TOÁN - MẶC ĐỊNH MỞ ĐẦU TIÊN) -->
+    <section id="tabEstimate" class="space-y-3.5">
+      <!-- Khối tìm kiếm công tác để thêm nhanh vào Dự toán -->
+      <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <label for="searchInput" class="text-xs font-extrabold uppercase tracking-wider text-[#0F172A] flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#EA580C]"></span>
+            <span>Tìm &amp; chọn công tác vào Dự toán</span>
+          </label>
+          <span class="text-[11px] font-semibold text-slate-400">Chạm để thêm</span>
+        </div>
+
+        <!-- Thanh tìm kiếm thông minh -->
+        <div class="relative">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#EA580C]">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 103.5 10.5a7.5 7.5 0 0013.15 6.15z" />
+            </svg>
+          </div>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Gõ tên/mã công tác: xây tường 100, bt200, vữa..."
+            class="w-full pl-11 pr-10 py-3 bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 rounded-xl text-sm sm:text-[15px] font-semibold focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-700"
+            aria-label="Xóa tìm kiếm"
+          >
+            <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center text-xs font-bold">✕</span>
+          </button>
+        </div>
+
+        <!-- Gợi ý tìm nhanh -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 shrink-0 mr-0.5">Gợi ý:</span>
+          <button type="button" onclick="applyQuickSearch('xây tường 100, gạch 8x8x18')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-50 active:bg-[#EA580C] active:text-white text-slate-700 text-[11px] font-semibold border border-slate-200 transition">
+            Xây tường 100, gạch 8x8x18
+          </button>
+          <button type="button" onclick="applyQuickSearch('xây tường 200')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-50 active:bg-[#EA580C] active:text-white text-slate-700 text-[11px] font-semibold border border-slate-200 transition">
+            Xây tường 200
+          </button>
+          <button type="button" onclick="applyQuickSearch('bê tông mac 200')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-50 active:bg-[#EA580C] active:text-white text-slate-700 text-[11px] font-semibold border border-slate-200 transition">
+            Bê tông mac 200
+          </button>
+          <button type="button" onclick="applyQuickSearch('vữa trát')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-50 active:bg-[#EA580C] active:text-white text-slate-700 text-[11px] font-semibold border border-slate-200 transition">
+            Vữa trát
+          </button>
+          <button type="button" onclick="applyQuickSearch('lát gạch')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-50 active:bg-[#EA580C] active:text-white text-slate-700 text-[11px] font-semibold border border-slate-200 transition">
+            Lát gạch
+          </button>
+        </div>
+
+        <!-- Danh sách kết quả tìm kiếm công tác (chạm vào là thêm ngay vào Dự toán) -->
+        <div id="estimateSearchResults" class="space-y-1.5 max-h-72 overflow-y-auto pt-1">
+          <!-- Render động bằng JS -->
+        </div>
+      </div>
+
+      <!-- Thẻ tổng cộng giá trị Dự toán -->
+      <div class="bg-gradient-to-br from-[#0F172A] to-slate-800 text-white rounded-2xl p-4 shadow-md border border-slate-700">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[11px] text-orange-400 font-bold uppercase tracking-wider">Tổng giá trị Dự toán</p>
+            <p id="estimateGrandTotal" class="text-2xl sm:text-3xl font-extrabold mt-1 tracking-tight">0 đ</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button
+              type="button"
+              onclick="switchTab('summary')"
+              id="btnViewMaterialsFromEst"
+              class="hidden px-3 py-2 bg-[#EA580C] hover:bg-orange-600 rounded-xl text-xs font-bold text-white shadow-xs active:scale-95 transition"
+            >
+              Xem VT gộp
+            </button>
+            <button
+              type="button"
+              onclick="confirmClearCart()"
+              id="btnClearEstimate"
+              class="hidden px-2.5 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-xs font-semibold text-white border border-white/15 active:scale-95 transition"
+            >
+              Xóa hết
+            </button>
+          </div>
+        </div>
+        <div class="mt-2.5 pt-2.5 border-t border-white/15 flex items-center justify-between text-xs text-slate-300">
+          <span id="estimateWorkCount">0 hạng mục trong bảng dự toán</span>
+          <span class="text-orange-300 font-semibold">Tự động cập nhật đơn giá</span>
+        </div>
+      </div>
+
+      <!-- Bảng các hạng mục đã chọn vào Dự toán -->
+      <div id="estimateListBox" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h2 class="font-bold text-slate-800 text-xs sm:text-sm uppercase tracking-wide flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#EA580C]"></span>
+            <span>Bảng chi tiết công tác Dự toán</span>
+          </h2>
+          <button
+            type="button"
+            onclick="copySummaryReport()"
+            class="px-2.5 py-1 bg-[#0F172A] text-white text-[11px] font-bold rounded-lg active:scale-95 transition"
+          >
+            Chép Zalo
+          </button>
+        </div>
+        <div id="estimateWorksList" class="divide-y divide-slate-100">
+          <!-- Render động -->
+        </div>
+      </div>
+
+      <!-- Trạng thái bảng Dự toán chưa có hạng mục -->
+      <div id="emptyEstimateState" class="bg-white rounded-2xl p-6 text-center shadow-sm border border-slate-200">
+        <div class="w-12 h-12 rounded-2xl bg-orange-50 text-[#EA580C] flex items-center justify-center mx-auto mb-2.5 text-xl">📐</div>
+        <h3 class="font-bold text-slate-800 text-sm sm:text-base">Bảng Dự toán đang trống</h3>
+        <p class="text-xs text-slate-500 mt-1 max-w-xs mx-auto leading-relaxed">
+          Gõ tên công tác vào ô tìm kiếm phía trên, sau đó chạm vào công tác muốn chọn để thêm ngay vào bảng Dự toán.
+        </p>
+      </div>
+    </section>
+
+    <!-- TAB 2: ĐỊNH MỨC -->
+    <section id="tabLookup" class="hidden space-y-3">
+      <div class="flex items-center justify-between gap-2 text-xs text-slate-500 px-1">
+        <span id="resultSummary">Hiển thị tất cả 24 hạng mục</span>
+        <button
+          type="button"
+          onclick="openAddWorkModal()"
+          class="px-3 py-1.5 bg-[#EA580C] hover:bg-orange-600 active:scale-95 text-white font-bold rounded-xl shadow-xs flex items-center gap-1 transition"
+        >
+          <span class="text-sm leading-none">+</span>
+          <span>Thêm công tác</span>
+        </button>
+      </div>
+
+      <!-- Danh sách thẻ công tác -->
+      <div id="itemsList" class="space-y-3">
+        <!-- Render động bằng JS -->
+      </div>
+
+      <!-- Trạng thái không tìm thấy -->
+      <div id="emptyState" class="hidden bg-white rounded-2xl p-8 text-center shadow-sm border border-slate-200">
+        <div class="w-12 h-12 rounded-full bg-orange-50 text-[#EA580C] flex items-center justify-center mx-auto mb-3 text-xl">🔍</div>
+        <p class="font-bold text-slate-800 text-base">Không tìm thấy hạng mục phù hợp</p>
+        <p class="text-xs text-slate-500 mt-1">Thử chọn nhóm khác hoặc thêm công tác mới.</p>
+        <button onclick="resetFilters()" class="mt-4 px-4 py-2.5 bg-[#0F172A] text-white text-xs font-bold rounded-xl shadow-sm active:scale-95 transition">
+          Xem tất cả danh mục
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 3: TỔNG HỢP VẬT TƯ (GIỎ DỰ TOÁN) -->
+    <section id="tabSummary" class="hidden space-y-4">
+      <!-- Thẻ tổng chi phí dự kiến -->
+      <div class="bg-gradient-to-br from-[#0F172A] to-slate-800 text-white rounded-2xl p-4 shadow-md border border-slate-700">
+        <div class="flex items-center justify-between">
+          <div>
+            <p class="text-xs text-orange-400 font-bold uppercase tracking-wider">XD79 • Tổng dự toán vật tư &amp; nhân công</p>
+            <p id="summaryGrandTotal" class="text-2xl sm:text-3xl font-extrabold mt-1 tracking-tight">0 đ</p>
+          </div>
+          <button
+            onclick="confirmClearCart()"
+            id="btnClearCart"
+            class="hidden px-3 py-2 bg-white/10 hover:bg-white/20 rounded-xl text-xs font-semibold text-white border border-white/15 active:scale-95 transition"
+          >
+            Xóa hết
+          </button>
+        </div>
+        <div class="mt-3 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-slate-300">
+          <span id="summaryWorkCount">0 công tác đã chọn</span>
+          <span id="summaryMatCount">0 loại vật tư gộp</span>
+        </div>
+      </div>
+
+      <!-- Nút sao chép báo cáo Zalo -->
+      <div id="summaryActions" class="hidden grid grid-cols-1 gap-2.5">
+        <button
+          onclick="copySummaryReport()"
+          class="w-full py-3.5 px-4 bg-[#EA580C] hover:bg-orange-600 active:scale-[0.99] text-white font-bold text-sm rounded-2xl shadow-sm flex items-center justify-center gap-2 transition"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+          </svg>
+          <span>Sao chép bảng tổng hợp gửi Zalo</span>
+        </button>
+      </div>
+
+      <!-- Bảng Vật tư cộng dồn theo mã -->
+      <div id="aggregatedMaterialsBox" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h2 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#EA580C]"></span>
+            TỔNG HỢP VẬT TƯ CẦN GỌI (ĐÃ GỘP TRÙNG)
+          </h2>
+        </div>
+        <div id="aggregatedMaterialsList" class="divide-y divide-slate-100">
+          <!-- Render động -->
+        </div>
+      </div>
+
+      <!-- Danh sách các công tác đã thêm -->
+      <div id="selectedWorksBox" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+          <h2 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-[#0F172A]"></span>
+            CHI TIẾT CÁC CÔNG TÁC ĐÃ TÍNH
+          </h2>
+        </div>
+        <div id="selectedWorksList" class="divide-y divide-slate-100">
+          <!-- Render động -->
+        </div>
+      </div>
+
+      <!-- Trạng thái giỏ trống -->
+      <div id="emptyCartState" class="bg-white rounded-2xl p-8 text-center shadow-sm border border-slate-200">
+        <div class="w-14 h-14 rounded-2xl bg-orange-50 text-[#EA580C] flex items-center justify-center mx-auto mb-3 text-2xl">📋</div>
+        <h3 class="font-bold text-slate-800 text-base">Chưa có công tác nào trong bảng tổng hợp</h3>
+        <p class="text-xs text-slate-500 mt-1.5 leading-relaxed max-w-xs mx-auto">
+          Chọn công tác ở mục <b>Dự toán</b> hoặc nhập khối lượng ở mục <b>Định mức</b> để tự động cộng dồn toàn bộ vật tư cần gọi.
+        </p>
+        <button
+          onclick="switchTab('estimate')"
+          class="mt-4 px-5 py-2.5 bg-[#0F172A] text-white text-xs font-bold rounded-xl shadow-sm active:scale-95 transition"
+        >
+          Quay lại bảng Dự toán
+        </button>
+      </div>
+    </section>
+
+    <!-- TAB 4: ĐƠN GIÁ VẬT TƯ GỐC -->
+    <section id="tabPrices" class="hidden space-y-3.5">
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 class="font-bold text-slate-900 text-base">Bảng Đơn Giá Vật Tư Gốc (1 Nơi Duy Nhất)</h2>
+            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+              Chỉ cần sửa giá <b>1 lần duy nhất tại đây</b> (ví dụ sửa giá <i>Xi măng</i> hoặc <i>Cát xây</i>) → tự động lưu vĩnh viễn và tự động cập nhật lại đơn giá của <b>tất cả công tác</b> có sử dụng vật tư đó.
+            </p>
+          </div>
+          <span class="shrink-0 px-2.5 py-1 bg-orange-50 text-[#EA580C] border border-orange-200 rounded-lg text-[11px] font-bold">
+            Đồng bộ tự động
+          </span>
+        </div>
+
+        <!-- Tìm nhanh vật tư -->
+        <div class="mt-3 flex items-center gap-2">
+          <input
+            id="priceSearchInput"
+            type="text"
+            placeholder="Lọc nhanh vật tư (xi măng, cát, gạch, thép d16...)"
+            class="flex-1 px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white"
+          />
+          <button
+            type="button"
+            onclick="openAddMaterialModal()"
+            class="shrink-0 px-3.5 py-2.5 bg-[#EA580C] hover:bg-orange-600 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs flex items-center gap-1.5 transition"
+          >
+            <span class="text-base leading-none">+</span>
+            <span>Thêm VT</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Danh sách vật tư chỉnh giá -->
+      <div id="basePricesList" class="space-y-2.5">
+        <!-- Render động -->
+      </div>
+
+      <!-- Nút xác nhận lưu rõ ràng cho điện thoại -->
+      <button
+        type="button"
+        onclick="savePrices(); renderBasePricesTab(); showToast('Đã lưu toàn bộ bảng đơn giá mới lên điện thoại!');"
+        class="w-full py-3.5 px-4 bg-[#0F172A] hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-sm rounded-2xl shadow-sm flex items-center justify-center gap-2 transition"
+      >
+        <span class="text-[#EA580C] font-black">✓</span>
+        <span>Lưu &amp; Áp dụng bảng đơn giá</span>
+      </button>
+
+      <!-- KHỐI SAO LƯU & CHUYỂN DỮ LIỆU SANG ĐIỆN THOẠI MỚI -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
+        <div class="flex items-start gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 font-bold text-lg">
+            📲
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-sm">Sao lưu &amp; Chuyển sang điện thoại mới</h3>
+            <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
+              Lưu toàn bộ <b>đơn giá đã sửa, vật tư &amp; công tác tự thêm</b> thành tệp <code class="font-mono text-slate-700 bg-slate-100 px-1 rounded">.json</code> để gửi qua Zalo hoặc lưu vào máy.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            onclick="downloadBackupFile()"
+            class="py-3 px-3 bg-[#0F172A] hover:bg-slate-800 active:scale-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs flex items-center justify-center gap-2 transition"
+          >
+            <span>⬇️</span>
+            <span>Lưu tệp JSON</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openRestoreModal()"
+            class="py-3 px-3 bg-orange-50 hover:bg-orange-100 active:scale-95 text-[#EA580C] font-bold text-xs sm:text-sm rounded-xl border border-orange-200 flex items-center justify-center gap-2 transition"
+          >
+            <span>📂</span>
+            <span>Mở tệp khôi phục</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL KHÔI PHỤC DỮ LIỆU TRÊN ĐIỆN THOẠI MỚI -->
+  <div id="restoreModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-100 expand-content space-y-4">
+      <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+        <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+          <span>📂</span>
+          <span>Khôi Phục Từ Tệp JSON</span>
+        </h3>
+        <button type="button" onclick="closeRestoreModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-500 leading-relaxed">
+        Chọn tệp sao lưu <code class="font-mono text-slate-700 bg-slate-100 px-1 rounded">XD79_DinhMuc_Backup_...json</code> đã lưu trên điện thoại để nạp lại toàn bộ đơn giá và công tác cũ.
+      </p>
+
+      <label
+        for="restoreFileInput"
+        class="block w-full py-6 px-4 border-2 border-dashed border-orange-300 bg-orange-50/50 hover:bg-orange-50 rounded-2xl text-center cursor-pointer transition"
+      >
+        <div class="text-2xl mb-1.5">📄</div>
+        <div class="text-sm font-bold text-[#EA580C]">Chạm để chọn tệp sao lưu (.json)</div>
+        <div class="text-[11px] text-slate-500 mt-1">Tự động nạp dữ liệu ngay sau khi chọn tệp</div>
+        <input
+          id="restoreFileInput"
+          type="file"
+          accept=".json,application/json"
+          onchange="handleRestoreFileUpload(event)"
+          class="hidden"
+        />
+      </label>
+
+      <button type="button" onclick="closeRestoreModal()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition">
+        Đóng
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL XÁC NHẬN TÙY CHỈNH -->
+  <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-4">
+    <div class="bg-white w-full max-w-sm rounded-2xl p-5 shadow-2xl border border-slate-100 expand-content">
+      <h3 id="modalTitle" class="font-bold text-slate-900 text-base">Xác nhận thao tác</h3>
+      <p id="modalMessage" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+      <div class="mt-5 grid grid-cols-2 gap-2.5">
+        <button
+          onclick="closeModal()"
+          class="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition"
+        >
+          Hủy bỏ
+        </button>
+        <button
+          id="modalConfirmBtn"
+          class="py-2.5 px-4 bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm rounded-xl shadow-sm transition"
+        >
+          Đồng ý
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL THÊM VẬT TƯ MỚI -->
+  <div id="addMaterialModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-100 expand-content max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-orange-100 text-[#EA580C] flex items-center justify-center font-black">+</span>
+          <span>Thêm Vật Tư Mới</span>
+        </h3>
+        <button type="button" onclick="closeAddMaterialModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+
+      <form id="addMaterialForm" onsubmit="submitNewMaterial(event)" class="mt-3.5 space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tên vật tư <span class="text-rose-500">*</span></label>
+          <input id="newMatName" type="text" required placeholder="VD: Sơn chống thấm Kova, Đá 4x6, Gạch ống..." class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mã vật tư (tùy chọn)</label>
+            <input id="newMatCode" type="text" placeholder="Tự tạo nếu để trống" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Đơn vị tính <span class="text-rose-500">*</span></label>
+            <input id="newMatUnit" type="text" required placeholder="VD: kg, m3, viên, thùng..." class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Đơn giá (đ) <span class="text-rose-500">*</span></label>
+            <input id="newMatPrice" type="number" inputmode="numeric" min="0" step="any" required placeholder="VD: 120000" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nhóm vật tư</label>
+            <select id="newMatCategory" class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white">
+              <option value="Cát - Đá - Xi măng">Cát - Đá - Xi măng</option>
+              <option value="Gạch & Đá xây">Gạch &amp; Đá xây</option>
+              <option value="Hoàn thiện (Sơn, Gạch, Trần)">Hoàn thiện</option>
+              <option value="Cốt thép & Khác">Cốt thép &amp; Khác</option>
+              <option value="Vật tư tự thêm" selected>Vật tư tự thêm</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-2 grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeAddMaterialModal()" class="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition">
+            Hủy
+          </button>
+          <button type="submit" class="py-2.5 px-4 bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-sm rounded-xl shadow-sm transition">
+            Lưu vật tư
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL THÊM CÔNG TÁC MỚI -->
+  <div id="addWorkModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
+    <div class="bg-white w-full max-w-lg rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-100 expand-content max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+        <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
+          <span class="w-7 h-7 rounded-lg bg-orange-100 text-[#EA580C] flex items-center justify-center font-black">+</span>
+          <span>Thêm Công Tác &amp; Định Mức Mới</span>
+        </h3>
+        <button type="button" onclick="closeAddWorkModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+
+      <form id="addWorkForm" onsubmit="submitNewWork(event)" class="mt-3.5 space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Tên công tác <span class="text-rose-500">*</span></label>
+          <input id="newWorkName" type="text" required placeholder="VD: Đổ bê tông lót móng đá 4x6 M100..." class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Mã hiệu <span class="text-rose-500">*</span></label>
+            <input id="newWorkCode" type="text" required placeholder="VD: bt100" class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ĐVT <span class="text-rose-500">*</span></label>
+            <input id="newWorkUnit" type="text" required placeholder="m2, m3, md..." class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Nhóm</label>
+            <select id="newWorkGroup" class="w-full px-2 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white">
+              <option value="Vữa">Vữa</option>
+              <option value="Bê tông">Bê tông</option>
+              <option value="Xây (hay dùng)">Xây (hay dùng)</option>
+              <option value="Xây (ít dùng)">Xây (ít dùng)</option>
+              <option value="Hoàn thiện">Hoàn thiện</option>
+              <option value="Cốt thép & Khác">Cốt thép &amp; Khác</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Danh sách định mức vật tư cấu thành -->
+        <div class="pt-1">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-slate-800">Định mức vật tư cho 1 đơn vị công tác:</span>
+            <button type="button" onclick="addWorkMaterialRow()" class="px-2.5 py-1 bg-orange-50 hover:bg-orange-100 text-[#EA580C] border border-orange-200 rounded-lg text-xs font-bold transition">
+              + Thêm dòng VT
+            </button>
+          </div>
+          <div id="newWorkMaterialsContainer" class="space-y-2">
+            <!-- Các dòng chọn vật tư & nhập định mức render bằng JS -->
+          </div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 flex items-center justify-between text-xs">
+          <span class="font-semibold text-slate-600">Đơn giá gộp tạm tính:</span>
+          <span id="newWorkPreviewPrice" class="text-sm font-extrabold text-[#EA580C]">0 đ</span>
+        </div>
+
+        <div class="pt-1 grid grid-cols-2 gap-2.5">
+          <button type="button" onclick="closeAddWorkModal()" class="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition">
+            Hủy
+          </button>
+          <button type="submit" class="py-2.5 px-4 bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-sm rounded-xl shadow-sm transition">
+            Lưu công tác
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST THÔNG BÁO -->
+  <div id="toast" class="pointer-events-none fixed bottom-20 inset-x-0 z-50 flex justify-center px-4 opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toastText" class="bg-slate-900/95 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-full shadow-lg border border-slate-700 text-center">
+      Thông báo
+    </div>
+  </div>
+
+  <!-- THANH ĐIỀU HƯỚNG DƯỚI ĐÁY MÀN HÌNH (BOTTOM NAVIGATION BAR - 4 TAB) -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_12px_rgba(0,0,0,0.06)]">
+    <div class="max-w-xl mx-auto grid grid-cols-4 h-16">
+      <!-- Nút Tab 1: Dự toán (ĐẦU TIÊN) -->
+      <button
+        id="navEstimate"
+        onclick="switchTab('estimate')"
+        class="flex flex-col items-center justify-center gap-1 text-[#0F172A] font-bold transition relative"
+      >
+        <div id="navIndicatorEstimate" class="absolute top-0 w-10 h-1 bg-[#EA580C] rounded-b-full"></div>
+        <div class="relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+          <span
+            id="estimateBadge"
+            class="hidden absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 bg-[#EA580C] text-white text-[10px] font-extrabold rounded-full flex items-center justify-center shadow-xs"
+          >0</span>
+        </div>
+        <span class="text-[11px]">Dự toán</span>
+      </button>
+
+      <!-- Nút Tab 2: Định mức -->
+      <button
+        id="navLookup"
+        onclick="switchTab('lookup')"
+        class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition relative"
+      >
+        <div id="navIndicatorLookup" class="hidden absolute top-0 w-10 h-1 bg-[#EA580C] rounded-b-full"></div>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+        </svg>
+        <span class="text-[11px]">Định mức</span>
+      </button>
+
+      <!-- Nút Tab 3: Tổng hợp vật tư -->
+      <button
+        id="navSummary"
+        onclick="switchTab('summary')"
+        class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition relative"
+      >
+        <div id="navIndicatorSummary" class="hidden absolute top-0 w-10 h-1 bg-[#EA580C] rounded-b-full"></div>
+        <div class="relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+          </svg>
+          <span
+            id="cartBadge"
+            class="hidden absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 bg-[#EA580C] text-white text-[10px] font-extrabold rounded-full flex items-center justify-center shadow-xs"
+          >0</span>
+        </div>
+        <span class="text-[11px]">Tổng hợp VT</span>
+      </button>
+
+      <!-- Nút Tab 4: Đơn giá VT -->
+      <button
+        id="navPrices"
+        onclick="switchTab('prices')"
+        class="flex flex-col items-center justify-center gap-1 text-slate-500 font-medium transition relative"
+      >
+        <div id="navIndicatorPrices" class="hidden absolute top-0 w-10 h-1 bg-[#EA580C] rounded-b-full"></div>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="text-[11px]">Đơn giá VT</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // 1. DỮ LIỆU GỐC TỪ BẢNG TÍNH EXCEL (CHÍNH XÁC 100% - 24 HẠNG MỤC / 6 NHÓM)
+    // =========================================================================
+
+    const DEFAULT_PRICES = {
+      cat_to: { code: 'cat_to', name: 'Cát tô', unit: 'm3', price: 650000, category: 'Cát - Đá - Xi măng' },
+      cat_bt: { code: 'cat_bt', name: 'Cát bê tông', unit: 'm3', price: 650000, category: 'Cát - Đá - Xi măng' },
+      cat_xay: { code: 'cat_xay', name: 'Cát xây', unit: 'm3', price: 650000, category: 'Cát - Đá - Xi măng' },
+      xi: { code: 'xi', name: 'Xi măng', unit: 'kg', price: 1660, category: 'Cát - Đá - Xi măng' },
+      'Đá 1*2': { code: 'Đá 1*2', name: 'Đá 1*2', unit: 'm3', price: 1300000, category: 'Cát - Đá - Xi măng' },
+
+      '8*8*18': { code: '8*8*18', name: 'Gạch 8*8*18', unit: 'viên', price: 2400, category: 'Gạch & Đá xây' },
+      '4*8*18': { code: '4*8*18', name: 'Gạch thẻ 4*8*18', unit: 'viên', price: 2300, category: 'Gạch & Đá xây' },
+      'block_9*19*39': { code: 'block_9*19*39', name: 'Gạch block 9*19*39', unit: 'viên', price: 22000, category: 'Gạch & Đá xây' },
+      'block_19*19*39': { code: 'block_19*19*39', name: 'Gạch block 19*19*39', unit: 'viên', price: 16000, category: 'Gạch & Đá xây' },
+      '8*12*18': { code: '8*12*18', name: 'Gạch 8*12*18', unit: 'viên', price: 3000, category: 'Gạch & Đá xây' },
+      'da_che_20*20*25': { code: 'da_che_20*20*25', name: 'Đá chẻ 20*20*25', unit: 'viên', price: 8000, category: 'Gạch & Đá xây' },
+
+      botBaTrong: { code: 'botBaTrong', name: 'Bột bả trong (2 lớp)', unit: 'bao 40kg', price: 280000, category: 'Hoàn thiện (Sơn, Gạch, Trần)' },
+      SonTrong: { code: 'SonTrong', name: 'Sơn Jotun trong nhà (lót/phủ)', unit: 'lít', price: 150000, category: 'Hoàn thiện (Sơn, Gạch, Trần)' },
+      botBaNgoai: { code: 'botBaNgoai', name: 'Bột bả ngoài (2 lớp)', unit: 'bao 40kg', price: 380000, category: 'Hoàn thiện (Sơn, Gạch, Trần)' },
+      SonNgoai: { code: 'SonNgoai', name: 'Sơn Jotun ngoài nhà (lót/phủ)', unit: 'lít', price: 220000, category: 'Hoàn thiện (Sơn, Gạch, Trần)' },
+      GachMen: { code: 'GachMen', name: 'Gạch men lát nền', unit: 'm2', price: 150000, category: 'Hoàn thiện (Sơn, Gạch, Trần)' },
+      weber: { code: 'weber', name: 'Keo Weber (hồ dầu)', unit: 'kg', price: 8000, category: 'Hoàn thiện (Sơn, Gạch, Trần)' },
+      NhomKinh: { code: 'NhomKinh', name: 'Cửa nhôm kính cường lực trọn gói', unit: 'm2', price: 2200000, category: 'Hoàn thiện (Sơn, Gạch, Trần)' },
+      TTC: { code: 'TTC', name: 'Trần thạch cao trọn gói', unit: 'm2', price: 250000, category: 'Hoàn thiện (Sơn, Gạch, Trần)' },
+
+      steel_d6: { code: 'd6', name: 'Thép cuộn d6', unit: 'kg', price: 17800, category: 'Cốt thép & Khác' },
+      steel_d8: { code: 'd8', name: 'Thép cuộn d8', unit: 'kg', price: 17800, category: 'Cốt thép & Khác' },
+      steel_d10: { code: 'd10', name: 'Thép cây d10 (11.7m ≈ 7.2kg)', unit: 'cây', price: 110700, category: 'Cốt thép & Khác' },
+      steel_d12: { code: 'd12', name: 'Thép cây d12 (11.7m ≈ 10.4kg)', unit: 'cây', price: 175600, category: 'Cốt thép & Khác' },
+      steel_d14: { code: 'd14', name: 'Thép cây d14 (11.7m ≈ 14.2kg)', unit: 'cây', price: 240800, category: 'Cốt thép & Khác' },
+      steel_d16: { code: 'd16', name: 'Thép cây d16 (11.7m ≈ 18.5kg)', unit: 'cây', price: 350800, category: 'Cốt thép & Khác' },
+      steel_d18: { code: 'd18', name: 'Thép cây d18 (11.7m ≈ 23.4kg)', unit: 'cây', price: 398000, category: 'Cốt thép & Khác' },
+      steel_d20: { code: 'd20', name: 'Thép cây d20 (11.7m ≈ 28.9kg)', unit: 'cây', price: 490000, category: 'Cốt thép & Khác' },
+      CT_NC: { code: 'CT_NC', name: 'Nhân công cốt thép', unit: 'kg', price: 9000, category: 'Cốt thép & Khác' },
+      ChongSet: { code: 'ChongSet', name: 'Trọn gói chống sét (Kim, cọc, dây đồng)', unit: 'trọn gói', price: 0, category: 'Cốt thép & Khác' }
+    };
+
+    const STEEL_SPECS = [
+      { dia: 'd6', label: 'Thép d6', unit: 'kg', priceKey: 'steel_d6', weightPerBar: null, note: 'Tính theo kg' },
+      { dia: 'd8', label: 'Thép d8', unit: 'kg', priceKey: 'steel_d8', weightPerBar: null, note: 'Tính theo kg' },
+      { dia: 'd10', label: 'Thép d10', unit: 'cây', priceKey: 'steel_d10', weightPerBar: 7.2, note: '1 cây 11.7m nặng 7.2 kg' },
+      { dia: 'd12', label: 'Thép d12', unit: 'cây', priceKey: 'steel_d12', weightPerBar: 10.4, note: '1 cây 11.7m nặng 10.4 kg' },
+      { dia: 'd14', label: 'Thép d14', unit: 'cây', priceKey: 'steel_d14', weightPerBar: 14.2, note: '1 cây 11.7m nặng 14.2 kg' },
+      { dia: 'd16', label: 'Thép d16', unit: 'cây', priceKey: 'steel_d16', weightPerBar: 18.5, note: '1 cây 11.7m nặng 18.5 kg' },
+      { dia: 'd18', label: 'Thép d18', unit: 'cây', priceKey: 'steel_d18', weightPerBar: 23.4, note: '1 cây 11.7m nặng 23.4 kg' },
+      { dia: 'd20', label: 'Thép d20', unit: 'cây', priceKey: 'steel_d20', weightPerBar: 28.9, note: '1 cây 11.7m nặng 28.9 kg' }
+    ];
+
+    const WORK_ITEMS = [
+      {
+        uid: 'vua1',
+        code: 'vua1',
+        group: 'Vữa',
+        name: 'Vữa xây, trát, lát nền M75 (m3)',
+        unit: 'm3',
+        materials: [
+          { priceKey: 'cat_to', code: 'cat_to', name: 'Cát tô', unit: 'm3', norm: 1.1 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 275 }
+        ]
+      },
+      {
+        uid: 'vua2',
+        code: 'vua2',
+        group: 'Vữa',
+        name: 'Vữa trát tường dày 15mm, M75 (m2)',
+        unit: 'm2',
+        materials: [
+          { priceKey: 'cat_to', code: 'cat_to', name: 'Cát tô', unit: 'm3', norm: 0.0165 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 4.125 }
+        ]
+      },
+      {
+        uid: 'bt150',
+        code: 'bt150',
+        group: 'Bê tông',
+        name: 'Bê tông đá 1*2, mac150',
+        unit: 'm3',
+        materials: [
+          { priceKey: 'cat_bt', code: 'cat_bt', name: 'Cát bê tông', unit: 'm3', norm: 0.5 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 233 },
+          { priceKey: 'Đá 1*2', code: 'Đá 1*2', name: 'Đá 1*2', unit: 'm3', norm: 0.9 }
+        ]
+      },
+      {
+        uid: 'bt200',
+        code: 'bt200',
+        group: 'Bê tông',
+        name: 'Bê tông đá 1*2, mac200',
+        unit: 'm3',
+        materials: [
+          { priceKey: 'cat_bt', code: 'cat_bt', name: 'Cát bê tông', unit: 'm3', norm: 0.5 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 281 },
+          { priceKey: 'Đá 1*2', code: 'Đá 1*2', name: 'Đá 1*2', unit: 'm3', norm: 0.9 }
+        ]
+      },
+      {
+        uid: 'bt250',
+        code: 'bt250',
+        group: 'Bê tông',
+        name: 'Bê tông đá 1*2, mac250',
+        unit: 'm3',
+        materials: [
+          { priceKey: 'cat_bt', code: 'cat_bt', name: 'Cát bê tông', unit: 'm3', norm: 0.47 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 327 },
+          { priceKey: 'Đá 1*2', code: 'Đá 1*2', name: 'Đá 1*2', unit: 'm3', norm: 0.86 }
+        ]
+      },
+      {
+        uid: 'bt300',
+        code: 'bt300',
+        group: 'Bê tông',
+        name: 'Bê tông đá 1*2, mac300',
+        unit: 'm3',
+        materials: [
+          { priceKey: 'cat_bt', code: 'cat_bt', name: 'Cát bê tông', unit: 'm3', norm: 0.46 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 374 },
+          { priceKey: 'Đá 1*2', code: 'Đá 1*2', name: 'Đá 1*2', unit: 'm3', norm: 0.86 }
+        ]
+      },
+      {
+        uid: 'xay1A',
+        code: 'xay1A',
+        group: 'Xây (hay dùng)',
+        name: 'Xây tường 100, vữa M75, gạch 8*8*18 (TÍNH THEO M2)',
+        unit: 'm2',
+        materials: [
+          { priceKey: 'cat_xay', code: 'cat_xay', name: 'Cát xây', unit: 'm3', norm: 0.018 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 4.4 },
+          { priceKey: '8*8*18', code: '8*8*18', name: 'Gạch 8*8*18', unit: 'viên', norm: 55 },
+          { priceKey: '4*8*18', code: '4*8*18', name: 'Gạch thẻ 4*8*18 (10%)', unit: 'viên', norm: 6 }
+        ]
+      },
+      {
+        uid: 'xay2B_m2',
+        code: 'xay2B',
+        group: 'Xây (hay dùng)',
+        name: 'Xây tường 200, vữa M75, gạch 8*8*18 (TÍNH THEO M2)',
+        unit: 'm2',
+        materials: [
+          { priceKey: 'cat_xay', code: 'cat_xay', name: 'Cát xây', unit: 'm3', norm: 0.036 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 8.8 },
+          { priceKey: '8*8*18', code: '8*8*18', name: 'Gạch 8*8*18', unit: 'viên', norm: 110 },
+          { priceKey: '4*8*18', code: '4*8*18', name: 'Gạch thẻ 4*8*18 (10%)', unit: 'viên', norm: 11 }
+        ]
+      },
+      {
+        uid: 'xay2A_m3',
+        code: 'xay2A',
+        group: 'Xây (hay dùng)',
+        name: 'Xây tường 100, vữa M75, gạch 8*8*18 (TÍNH THEO M3)',
+        unit: 'm3',
+        materials: [
+          { priceKey: 'cat_xay', code: 'cat_xay', name: 'Cát xây', unit: 'm3', norm: 0.18 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 44 },
+          { priceKey: '8*8*18', code: '8*8*18', name: 'Gạch 8*8*18', unit: 'viên', norm: 550 },
+          { priceKey: '4*8*18', code: '4*8*18', name: 'Gạch thẻ 4*8*18 (10%)', unit: 'viên', norm: 55 }
+        ]
+      },
+      {
+        uid: 'xay2B_m3',
+        code: 'xay2B',
+        group: 'Xây (hay dùng)',
+        name: 'Xây tường 200, vữa M75, gạch 8*8*18 (TÍNH THEO M3)',
+        unit: 'm3',
+        materials: [
+          { priceKey: 'cat_xay', code: 'cat_xay', name: 'Cát xây', unit: 'm3', norm: 0.18 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 44 },
+          { priceKey: '8*8*18', code: '8*8*18', name: 'Gạch 8*8*18', unit: 'viên', norm: 550 },
+          { priceKey: '4*8*18', code: '4*8*18', name: 'Gạch thẻ 4*8*18 (15%)', unit: 'viên', norm: 82.5 }
+        ]
+      },
+      {
+        uid: 'xay3',
+        code: 'xay3',
+        group: 'Xây (ít dùng)',
+        name: 'Xây tường 100, vữa M75, gạch block 9*19*39',
+        unit: 'm2',
+        materials: [
+          { priceKey: 'cat_xay', code: 'cat_xay', name: 'Cát xây', unit: 'm3', norm: 0.01 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 2.42 },
+          { priceKey: 'block_9*19*39', code: 'block_9*19*39', name: 'Gạch block 9*19*39', unit: 'viên', norm: 13 }
+        ]
+      },
+      {
+        uid: 'xay4',
+        code: 'xay4',
+        group: 'Xây (ít dùng)',
+        name: 'Xây tường 200, vữa M75, gạch block 19*19*39',
+        unit: 'm2',
+        materials: [
+          { priceKey: 'cat_xay', code: 'cat_xay', name: 'Cát xây', unit: 'm3', norm: 0.02 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 4.84 },
+          { priceKey: 'block_19*19*39', code: 'block_19*19*39', name: 'Gạch block 19*19*39', unit: 'viên', norm: 13 }
+        ]
+      },
+      {
+        uid: 'xay5',
+        code: 'xay5',
+        group: 'Xây (ít dùng)',
+        name: 'Xây tường 150, vữa M75, gạch 8*12*18 (Mặt tiếp xúc vữa trát 8*18)',
+        unit: 'm2',
+        materials: [
+          { priceKey: 'cat_xay', code: 'cat_xay', name: 'Cát xây', unit: 'm3', norm: 0.026 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 6.6 },
+          { priceKey: '8*12*18', code: '8*12*18', name: 'Gạch 8*12*18', unit: 'viên', norm: 55 }
+        ]
+      },
+      {
+        uid: 'xay6',
+        code: 'xay6',
+        group: 'Xây (ít dùng)',
+        name: 'Xây tường 100, vữa M75, gạch thẻ 4*8*18',
+        unit: 'm2',
+        materials: [
+          { priceKey: 'cat_xay', code: 'cat_xay', name: 'Cát xây', unit: 'm3', norm: 0.022 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 5.5 },
+          { priceKey: '4*8*18', code: '4*8*18', name: 'Gạch thẻ 4*8*18', unit: 'viên', norm: 133 }
+        ]
+      },
+      {
+        uid: 'xay7',
+        code: 'xay7',
+        group: 'Xây (ít dùng)',
+        name: 'Xây tường 200, vữa M75, gạch thẻ 4*8*18',
+        unit: 'm2',
+        materials: [
+          { priceKey: 'cat_xay', code: 'cat_xay', name: 'Cát xây', unit: 'm3', norm: 0.044 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 11 },
+          { priceKey: '4*8*18', code: '4*8*18', name: 'Gạch thẻ 4*8*18', unit: 'viên', norm: 266 }
+        ]
+      },
+      {
+        uid: 'xay8',
+        code: 'xay8',
+        group: 'Xây (ít dùng)',
+        name: 'Xây tường 200, vữa M75, đá chẻ 20*20*25',
+        unit: 'm2',
+        materials: [
+          { priceKey: 'cat_xay', code: 'cat_xay', name: 'Cát xây', unit: 'm3', norm: 0.031 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng', unit: 'kg', norm: 7.7 },
+          { priceKey: 'da_che_20*20*25', code: 'da_che_20*20*25', name: 'Đá chẻ 20*20*25', unit: 'viên', norm: 17 }
+        ]
+      },
+      {
+        uid: 'SonTrong',
+        code: '∑SonTrong',
+        group: 'Hoàn thiện',
+        name: 'Sơn trong nhà, Sơn Jotun (100m2)',
+        unit: '100m2',
+        materials: [
+          { priceKey: 'botBaTrong', code: 'botBaTrong', name: 'Bột bả trong (2 lớp)', unit: 'bao 40kg', norm: 3 },
+          { priceKey: 'SonTrong', code: 'SonTrong', name: 'Sơn lót trong nhà (1 lớp)', unit: 'lít', norm: 15 },
+          { priceKey: 'SonTrong', code: 'SonTrong', name: 'Sơn phủ trong nhà (2 lớp)', unit: 'lít', norm: 20 }
+        ]
+      },
+      {
+        uid: 'SonNgoai',
+        code: '∑SonNgoai',
+        group: 'Hoàn thiện',
+        name: 'Sơn ngoài nhà, Sơn Jotun (100m2)',
+        unit: '100m2',
+        materials: [
+          { priceKey: 'botBaNgoai', code: 'botBaNgoai', name: 'Bột bả ngoài (2 lớp)', unit: 'bao 40kg', norm: 3 },
+          { priceKey: 'SonNgoai', code: 'SonNgoai', name: 'Sơn lót ngoài nhà (1 lớp)', unit: 'lít', norm: 17 },
+          { priceKey: 'SonNgoai', code: 'SonNgoai', name: 'Sơn phủ ngoài nhà (2 lớp)', unit: 'lít', norm: 22 }
+        ]
+      },
+      {
+        uid: 'LatGach',
+        code: 'LatGach',
+        group: 'Hoàn thiện',
+        name: 'Lát gạch men, vữa tạo phẳng và hồ dầu + keo',
+        unit: 'm2',
+        materials: [
+          { priceKey: 'GachMen', code: 'GachMen', name: 'Gạch men', unit: 'm2', norm: 1.1 },
+          { priceKey: 'cat_to', code: 'cat_to', name: 'Cát tô (vữa tạo phẳng 3cm)', unit: 'm3', norm: 0.033 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng (vữa tạo phẳng 3cm)', unit: 'kg', norm: 8.25 },
+          { priceKey: 'xi', code: 'xi', name: 'Xi măng (hồ dầu 1 xi + 1 keo Weber)', unit: 'kg', norm: 5 },
+          { priceKey: 'weber', code: 'weber', name: 'Keo Weber (hồ dầu)', unit: 'kg', norm: 5 }
+        ]
+      },
+      {
+        uid: 'NhomKinh',
+        code: 'NhomKinh',
+        group: 'Hoàn thiện',
+        name: 'Cửa nhôm kính cường lực',
+        unit: 'm2',
+        materials: [
+          { priceKey: 'NhomKinh', code: 'NhomKinh', name: 'Cửa nhôm kính cường lực trọn gói', unit: 'm2', norm: 1 }
+        ]
+      },
+      {
+        uid: 'TTC',
+        code: 'TTC',
+        group: 'Hoàn thiện',
+        name: 'Trần thạch cao, trọn gói',
+        unit: 'm2',
+        materials: [
+          { priceKey: 'TTC', code: 'TTC', name: 'Trần thạch cao trọn gói', unit: 'm2', norm: 1 }
+        ]
+      },
+      {
+        uid: 'CT_VT',
+        code: 'CT_VT',
+        group: 'Cốt thép & Khác',
+        name: 'Vật tư cốt thép (d6 - d20)',
+        unit: 'kg / cây 11.7m',
+        type: 'steel',
+        materials: []
+      },
+      {
+        uid: 'CT_NC',
+        code: 'CT_NC',
+        group: 'Cốt thép & Khác',
+        name: 'Nhân công cốt thép',
+        unit: 'kg',
+        materials: [
+          { priceKey: 'CT_NC', code: 'CT_NC', name: 'Nhân công cốt thép', unit: 'kg', norm: 1 }
+        ]
+      },
+      {
+        uid: 'ChongSet',
+        code: 'ChongSet',
+        group: 'Cốt thép & Khác',
+        name: 'Trọn gói chống sét',
+        unit: 'trọn gói',
+        type: 'lightning',
+        checklist: ['Kim thu sét', 'Cọc tiếp địa', 'Dây đồng'],
+        materials: [
+          { priceKey: 'ChongSet', code: 'ChongSet', name: 'Trọn gói chống sét (Kim thu sét, cọc tiếp địa, dây đồng)', unit: 'trọn gói', norm: 1 }
+        ]
+      }
+    ];
+
+    const GROUPS = [
+      'Tất cả',
+      'Vữa',
+      'Bê tông',
+      'Xây (hay dùng)',
+      'Xây (ít dùng)',
+      'Hoàn thiện',
+      'Cốt thép & Khác'
+    ];
+
+    // =========================================================================
+    // 2. TRẠNG THÁI ỨNG DỤNG & LƯU TRỮ LOCALSTORAGE
+    // =========================================================================
+    const STORAGE_KEY_PRICES = 'xd79_dinhmuc_prices_v1';
+    const STORAGE_KEY_CART = 'xd79_dinhmuc_cart_v1';
+    const STORAGE_KEY_CUSTOM_WORKS = 'xd79_dinhmuc_custom_works_v1';
+
+    let activeTab = 'estimate';
+    let selectedGroup = 'Tất cả';
+    let searchQuery = '';
+    let expandedUid = null;
+    let itemQuantities = {};
+    let selectedSteelDia = 'd16';
+    let steelQty = 10;
+    let modalCallback = null;
+
+    function loadPrices() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_PRICES);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          const merged = JSON.parse(JSON.stringify(DEFAULT_PRICES));
+          for (const k in parsed) {
+            if (merged[k] && typeof parsed[k].price === 'number') {
+              merged[k].price = parsed[k].price;
+            } else if (!merged[k] && parsed[k] && parsed[k].isCustom) {
+              merged[k] = parsed[k];
+            }
+          }
+          return merged;
+        }
+      } catch (e) {
+        console.warn('Không thể đọc đơn giá từ localStorage:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_PRICES));
+    }
+
+    function savePrices() {
+      try {
+        localStorage.setItem(STORAGE_KEY_PRICES, JSON.stringify(prices));
+      } catch (e) {
+        console.warn('Không thể lưu đơn giá vào localStorage:', e);
+      }
+    }
+
+    function loadCustomWorks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CUSTOM_WORKS);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            parsed.forEach(w => {
+              if (!WORK_ITEMS.some(existing => existing.uid === w.uid)) {
+                WORK_ITEMS.push(w);
+              }
+            });
+          }
+        }
+      } catch (e) {
+        console.warn('Không thể đọc công tác tùy chỉnh:', e);
+      }
+    }
+
+    function saveCustomWorks() {
+      try {
+        const customOnly = WORK_ITEMS.filter(w => w.isCustom);
+        localStorage.setItem(STORAGE_KEY_CUSTOM_WORKS, JSON.stringify(customOnly));
+      } catch (e) {
+        console.warn('Không thể lưu công tác tùy chỉnh:', e);
+      }
+    }
+
+    function updateHeaderTotalCount() {
+      const el = document.getElementById('headerCount');
+      if (el) el.textContent = `${WORK_ITEMS.length} mục`;
+    }
+
+    function loadCart() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_CART);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) return parsed;
+        }
+      } catch (e) {
+        console.warn('Không thể đọc giỏ vật tư từ localStorage:', e);
+      }
+      return [];
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem(STORAGE_KEY_CART, JSON.stringify(cart));
+      } catch (e) {
+        console.warn('Không thể lưu giỏ vật tư vào localStorage:', e);
+      }
+      updateCartBadge();
+    }
+
+    let prices = loadPrices();
+    loadCustomWorks();
+    let cart = loadCart();
+
+    // =========================================================================
+    // 3. TIỆN ÍCH ĐỊNH DẠNG SỐ & CHUẨN HÓA TÌM KIẾM THÔNG MINH (SMART SEARCH)
+    // =========================================================================
+    function removeVietnameseTones(str) {
+      if (!str) return '';
+      return str
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd')
+        .replace(/Đ/g, 'D')
+        .toLowerCase();
+    }
+
+    function normalizeForSmartSearch(str) {
+      let s = removeVietnameseTones(str);
+      s = s.replace(/(\d)\s*[x×]\s*(\d)/g, '$1*$2');
+      s = s.replace(/(\d)\s*[x×]\s*(\d)/g, '$1*$2');
+      s = s.replace(/[,.;:\-_\/+()[\]]+/g, ' ');
+      return s.replace(/\s+/g, ' ').trim();
+    }
+
+    function formatMoney(val) {
+      if (val === null || val === undefined || isNaN(val)) return '0 đ';
+      const rounded = Math.round(val * 10) / 10;
+      return rounded.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' đ';
+    }
+
+    function formatNumber(val, maxDec = 4) {
+      if (val === null || val === undefined || isNaN(val)) return '0';
+      const factor = Math.pow(10, maxDec);
+      const rounded = Math.round(val * factor) / factor;
+      return rounded.toLocaleString('vi-VN', { maximumFractionDigits: maxDec });
+    }
+
+    function getWorkUnitPrice(item) {
+      if (item.type === 'steel') return null;
+      if (item.type === 'lightning') {
+        const p = prices['ChongSet']?.price || 0;
+        return p > 0 ? p : null;
+      }
+      let total = 0;
+      for (const m of item.materials) {
+        const unitPrice = prices[m.priceKey]?.price || 0;
+        total += m.norm * unitPrice;
+      }
+      return total;
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toastText');
+      toastText.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2200);
+    }
+
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalMessage').textContent = message;
+      modalCallback = onConfirm;
+      document.getElementById('confirmModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('confirmModal').classList.add('hidden');
+      modalCallback = null;
+    }
+
+    document.getElementById('modalConfirmBtn').addEventListener('click', () => {
+      if (typeof modalCallback === 'function') {
+        modalCallback();
+      }
+      closeModal();
+    });
+
+    // =========================================================================
+    // 4. ĐIỀU HƯỚNG TAB & FILTER CHIPS
+    // =========================================================================
+    function switchTab(tab) {
+      activeTab = tab;
+
+      document.getElementById('tabLookup').classList.toggle('hidden', tab !== 'lookup');
+      document.getElementById('tabEstimate').classList.toggle('hidden', tab !== 'estimate');
+      document.getElementById('tabSummary').classList.toggle('hidden', tab !== 'summary');
+      document.getElementById('tabPrices').classList.toggle('hidden', tab !== 'prices');
+      document.getElementById('groupChipsContainer').classList.toggle('hidden', tab !== 'lookup');
+
+      const tabs = [
+        { id: 'estimate', btn: 'navEstimate', ind: 'navIndicatorEstimate' },
+        { id: 'lookup', btn: 'navLookup', ind: 'navIndicatorLookup' },
+        { id: 'summary', btn: 'navSummary', ind: 'navIndicatorSummary' },
+        { id: 'prices', btn: 'navPrices', ind: 'navIndicatorPrices' }
+      ];
+
+      tabs.forEach(t => {
+        const btn = document.getElementById(t.btn);
+        const ind = document.getElementById(t.ind);
+        if (t.id === tab) {
+          btn.classList.remove('text-slate-500', 'font-medium');
+          btn.classList.add('text-[#0F172A]', 'font-bold');
+          ind.classList.remove('hidden');
+        } else {
+          btn.classList.remove('text-[#0F172A]', 'font-bold');
+          btn.classList.add('text-slate-500', 'font-medium');
+          ind.classList.add('hidden');
+        }
+      });
+
+      if (tab === 'lookup') renderWorkList();
+      if (tab === 'estimate') renderEstimateTab();
+      if (tab === 'summary') renderSummaryTab();
+      if (tab === 'prices') renderBasePricesTab();
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderGroupChips() {
+      const container = document.getElementById('groupChips');
+      container.innerHTML = GROUPS.map(group => {
+        const count = group === 'Tất cả'
+          ? WORK_ITEMS.length
+          : WORK_ITEMS.filter(i => i.group === group).length;
+        const isActive = selectedGroup === group;
+        return `
+          <button
+            type="button"
+            onclick="selectGroup('${group}')"
+            class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition flex items-center gap-1.5 ${
+              isActive
+                ? 'bg-[#EA580C] text-white shadow-xs'
+                : 'bg-slate-800/80 text-slate-200 hover:bg-slate-700 border border-slate-700'
+            }"
+          >
+            <span>${group}</span>
+            <span class="text-[10px] px-1.5 py-0.2 rounded-full ${
+              isActive ? 'bg-black/20 text-white' : 'bg-slate-700 text-slate-300'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectGroup(group) {
+      selectedGroup = group;
+      renderGroupChips();
+      renderWorkList();
+    }
+
+    function applyQuickSearch(text) {
+      searchQuery = text;
+      const input = document.getElementById('searchInput');
+      input.value = text;
+      document.getElementById('clearSearchBtn').classList.remove('hidden');
+      renderEstimateSearchResults();
+    }
+
+    function resetFilters() {
+      selectedGroup = 'Tất cả';
+      searchQuery = '';
+      expandedUid = null;
+      const input = document.getElementById('searchInput');
+      if (input) input.value = '';
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      renderGroupChips();
+      renderWorkList();
+    }
+
+    // =========================================================================
+    // 5. TÌM KIẾM THÔNG MINH & DANH SÁCH ĐỊNH MỨC
+    // =========================================================================
+    function matchWorkItemsByQuery(queryText, filterByGroup = false) {
+      const normalizedQuery = normalizeForSmartSearch(queryText);
+      const tokens = normalizedQuery ? normalizedQuery.split(' ') : [];
+
+      const matched = [];
+
+      WORK_ITEMS.forEach((item, originalIndex) => {
+        if (filterByGroup && selectedGroup !== 'Tất cả' && item.group !== selectedGroup) {
+          return;
+        }
+
+        if (tokens.length === 0) {
+          matched.push({ item, score: 0, originalIndex });
+          return;
+        }
+
+        const matText = item.materials.map(m => `${m.code} ${m.name}`).join(' ');
+        const steelText = item.type === 'steel'
+          ? STEEL_SPECS.map(s => `${s.dia} ${s.label}`).join(' ')
+          : '';
+        const rawSearchable = `${item.code} ${item.name} ${item.group} ${item.unit} ${matText} ${steelText}`;
+        const normalizedTarget = normalizeForSmartSearch(rawSearchable);
+
+        const allTokensMatch = tokens.every(tok => {
+          if (normalizedTarget.includes(tok)) return true;
+          if (tok === 'bt' && normalizedTarget.includes('be tong')) return true;
+          if (tok === 'be' && normalizedTarget.includes('bt')) return true;
+          return false;
+        });
+
+        if (!allTokensMatch) return;
+
+        let score = 100;
+        const normCode = normalizeForSmartSearch(item.code);
+        const normName = normalizeForSmartSearch(item.name);
+
+        if (normCode === normalizedQuery) score += 100;
+        if (normName.includes(normalizedQuery)) score += 40;
+        if (item.group === 'Xây (hay dùng)') score += 20;
+        if (item.unit === 'm2') score += 10;
+
+        matched.push({ item, score, originalIndex });
+      });
+
+      if (tokens.length > 0) {
+        matched.sort((a, b) => (b.score - a.score) || (a.originalIndex - b.originalIndex));
+      }
+
+      return matched.map(m => m.item);
+    }
+
+    function getFilteredItems() {
+      return matchWorkItemsByQuery('', true);
+    }
+
+    function toggleExpand(uid) {
+      expandedUid = expandedUid === uid ? null : uid;
+      if (expandedUid && !itemQuantities[expandedUid]) {
+        itemQuantities[expandedUid] = 1;
+      }
+      renderWorkList(false);
+    }
+
+    function updateItemQty(uid, newVal) {
+      const parsed = parseFloat(newVal);
+      itemQuantities[uid] = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+      updateExpandedCalcOnly(uid);
+    }
+
+    function addItemQtyDelta(uid, delta) {
+      const current = parseFloat(itemQuantities[uid]) || 0;
+      const next = Math.round((current + delta) * 1000) / 1000;
+      itemQuantities[uid] = next;
+      const inputEl = document.getElementById(`qty-input-${uid}`);
+      if (inputEl) inputEl.value = next;
+      updateExpandedCalcOnly(uid);
+    }
+
+    function updateExpandedCalcOnly(uid) {
+      const item = WORK_ITEMS.find(i => i.uid === uid);
+      if (!item) return;
+      const calcArea = document.getElementById(`calc-area-${uid}`);
+      if (calcArea) {
+        calcArea.innerHTML = renderStandardCalculatorBody(item);
+      }
+    }
+
+    function renderWorkList(autoExpandTop = false) {
+      const listEl = document.getElementById('itemsList');
+      const emptyEl = document.getElementById('emptyState');
+      const summaryEl = document.getElementById('resultSummary');
+      const filtered = getFilteredItems();
+
+      summaryEl.textContent = filtered.length === WORK_ITEMS.length
+        ? `Hiển thị tất cả ${WORK_ITEMS.length} hạng mục`
+        : `Nhóm "${selectedGroup}": ${filtered.length} / ${WORK_ITEMS.length} hạng mục`;
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+        return;
+      }
+
+      emptyEl.classList.add('hidden');
+      listEl.innerHTML = filtered.map((item) => {
+        const isExpanded = expandedUid === item.uid;
+        const unitPrice = getWorkUnitPrice(item);
+
+        let priceBadgeHtml = '';
+        if (item.type === 'steel') {
+          priceBadgeHtml = `<span class="text-xs font-bold text-indigo-700 bg-indigo-50 px-2.5 py-1 rounded-lg border border-indigo-100">Theo đường kính</span>`;
+        } else if (item.type === 'lightning' && unitPrice === null) {
+          priceBadgeHtml = `<span class="text-xs font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">Chưa nhập giá</span>`;
+        } else {
+          priceBadgeHtml = `<span class="text-sm sm:text-base font-extrabold text-[#EA580C]">${formatMoney(unitPrice)}</span>`;
+        }
+
+        const unitBadgeClass = item.unit === 'm3'
+          ? 'bg-amber-100 text-amber-900 border border-amber-300'
+          : 'bg-slate-100 text-slate-700 border border-slate-200';
+
+        return `
+          <article class="bg-white rounded-2xl shadow-xs border transition-all overflow-hidden ${
+            isExpanded ? 'border-[#EA580C] ring-2 ring-[#EA580C]/20 shadow-md' : 'border-slate-200/90 hover:border-slate-300'
+          }">
+            <div
+              onclick="toggleExpand('${item.uid}')"
+              class="p-3.5 sm:p-4 cursor-pointer active:bg-slate-50 transition"
+            >
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-2.5 py-0.5 rounded-md bg-[#0F172A] text-white text-xs font-bold tracking-wide">
+                    ${item.code}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${unitBadgeClass}">
+                    ĐVT: ${item.unit}
+                  </span>
+                  <span class="text-[11px] text-slate-400 font-medium">• ${item.group}</span>
+                  ${item.isCustom ? `<span class="px-2 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[10px] font-bold">Tự thêm</span>` : ''}
+                </div>
+                <div class="flex items-center gap-1.5">
+                  ${item.isCustom ? `
+                    <button
+                      type="button"
+                      onclick="event.stopPropagation(); deleteCustomWork('${item.uid}')"
+                      class="p-1 text-slate-400 hover:text-rose-600 rounded-lg transition"
+                      title="Xóa công tác tự thêm"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                      </svg>
+                    </button>
+                  ` : ''}
+                  <div class="text-slate-400 transition-transform duration-200 ${isExpanded ? 'rotate-180 text-[#EA580C]' : ''}">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-end justify-between gap-3 mt-1">
+                <h3 class="font-bold text-slate-900 text-sm sm:text-[15px] leading-snug flex-1">
+                  ${item.name}
+                </h3>
+                <div class="shrink-0 text-right">
+                  <div class="text-[10px] text-slate-400 font-medium">Đơn giá gộp</div>
+                  ${priceBadgeHtml}
+                </div>
+              </div>
+            </div>
+
+            ${isExpanded ? renderExpandedSection(item) : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderExpandedSection(item) {
+      if (item.type === 'steel') {
+        return renderSteelExpanded(item);
+      }
+
+      const qty = itemQuantities[item.uid] ?? 1;
+
+      return `
+        <div class="border-t border-slate-100 bg-slate-50/80 p-3.5 sm:p-4 space-y-3.5 expand-content">
+          ${item.type === 'lightning' ? `
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3">
+              <div class="text-xs font-bold text-amber-900 mb-1.5">Danh mục cấu thành trọn gói chống sét:</div>
+              <ul class="space-y-1 text-xs text-amber-800">
+                ${item.checklist.map(c => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-[#EA580C]"></span>${c}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          <div>
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2 flex items-center justify-between">
+              <span>Bảng vật tư cấu thành cho 1 ${item.unit}</span>
+              <span class="text-[#0F172A]">${item.materials.length} loại vật tư</span>
+            </div>
+            <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+              <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse text-xs">
+                  <thead>
+                    <tr class="bg-[#0F172A] text-white">
+                      <th class="py-2 px-2.5 font-bold">Vật tư</th>
+                      <th class="py-2 px-2 text-right font-bold">Đ.mức</th>
+                      <th class="py-2 px-2 text-right font-bold">Đơn giá</th>
+                      <th class="py-2 px-2.5 text-right font-bold">T.tiền</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-slate-100">
+                    ${item.materials.map(m => {
+                      const uPrice = prices[m.priceKey]?.price || 0;
+                      const lineTotal = m.norm * uPrice;
+                      return `
+                        <tr>
+                          <td class="py-2 px-2.5">
+                            <div class="font-bold text-slate-800">${m.name}</div>
+                            <div class="text-[10px] text-slate-400 font-mono">${m.code} • ${m.unit}</div>
+                          </td>
+                          <td class="py-2 px-2 text-right font-extrabold text-slate-800 whitespace-nowrap">${formatNumber(m.norm, 4)}</td>
+                          <td class="py-2 px-2 text-right text-slate-600 whitespace-nowrap">${formatNumber(uPrice, 0)}</td>
+                          <td class="py-2 px-2.5 text-right font-bold text-[#EA580C] whitespace-nowrap">${formatNumber(lineTotal, 1)}</td>
+                        </tr>
+                      `;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl border border-orange-200 p-3 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <label for="qty-input-${item.uid}" class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span class="text-base">🧮</span>
+                <span>Nhập khối lượng thi công (${item.unit}):</span>
+              </label>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <input
+                id="qty-input-${item.uid}"
+                type="number"
+                inputmode="decimal"
+                step="any"
+                min="0"
+                value="${qty}"
+                oninput="updateItemQty('${item.uid}', this.value)"
+                class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white"
+                placeholder="Nhập khối lượng..."
+              />
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" onclick="addItemQtyDelta('${item.uid}', 1)" class="px-2.5 py-2.5 bg-slate-100 hover:bg-slate-200 active:scale-95 rounded-xl text-xs font-bold text-slate-700 border border-slate-200">+1</button>
+                <button type="button" onclick="addItemQtyDelta('${item.uid}', 5)" class="px-2.5 py-2.5 bg-slate-100 hover:bg-slate-200 active:scale-95 rounded-xl text-xs font-bold text-slate-700 border border-slate-200">+5</button>
+                <button type="button" onclick="addItemQtyDelta('${item.uid}', 10)" class="px-2.5 py-2.5 bg-slate-100 hover:bg-slate-200 active:scale-95 rounded-xl text-xs font-bold text-slate-700 border border-slate-200">+10</button>
+              </div>
+            </div>
+
+            <div id="calc-area-${item.uid}" class="mt-3">
+              ${renderStandardCalculatorBody(item)}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStandardCalculatorBody(item) {
+      const qty = parseFloat(itemQuantities[item.uid]) || 0;
+      const unitPrice = getWorkUnitPrice(item) || 0;
+      const grandTotal = qty * unitPrice;
+
+      const groupedMats = {};
+      item.materials.forEach(m => {
+        const key = m.priceKey;
+        if (!groupedMats[key]) {
+          groupedMats[key] = {
+            priceKey: key,
+            name: prices[key]?.name || m.name,
+            unit: m.unit,
+            totalQty: 0,
+            totalCost: 0
+          };
+        }
+        const q = m.norm * qty;
+        const uPrice = prices[key]?.price || 0;
+        groupedMats[key].totalQty += q;
+        groupedMats[key].totalCost += q * uPrice;
+      });
+
+      const matList = Object.values(groupedMats);
+
+      return `
+        <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 space-y-2">
+          <div class="text-[11px] font-bold text-[#0F172A] uppercase tracking-wider">
+            Tổng vật tư cần cho ${formatNumber(qty, 3)} ${item.unit}:
+          </div>
+          <div class="space-y-1.5">
+            ${matList.map(m => {
+              let extraNote = '';
+              if (m.priceKey === 'xi' && m.totalQty > 0) {
+                const bags = m.totalQty / 50;
+                extraNote = `<span class="ml-1 px-1.5 py-0.5 bg-amber-100 text-amber-900 rounded text-[10px] font-bold">≈ ${formatNumber(bags, 1)} bao 50kg</span>`;
+              }
+              return `
+                <div class="flex items-center justify-between text-xs bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80">
+                  <div>
+                    <span class="font-semibold text-slate-800">${m.name}</span>
+                    ${extraNote}
+                  </div>
+                  <div class="text-right font-extrabold text-slate-900">
+                    ${formatNumber(m.totalQty, 3)} <span class="font-normal text-slate-500">${m.unit}</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="pt-2 border-t border-slate-200 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Tổng thành tiền:</span>
+            <span class="text-base font-extrabold text-[#EA580C]">${formatMoney(grandTotal)}</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="addStandardWorkToCart('${item.uid}')"
+          class="mt-3 w-full py-3 px-4 bg-[#0F172A] hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs flex items-center justify-center gap-2 transition"
+        >
+          <span class="text-base leading-none text-[#EA580C]">+</span>
+          <span>Thêm vào Dự toán &amp; Tổng hợp</span>
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // 6. CỐT THÉP CHI TIẾT
+    // =========================================================================
+    function selectSteelDia(dia) {
+      selectedSteelDia = dia;
+      const item = WORK_ITEMS.find(i => i.type === 'steel');
+      if (item && expandedUid === item.uid) {
+        renderWorkList(false);
+      }
+    }
+
+    function updateSteelQty(val) {
+      const parsed = parseFloat(val);
+      steelQty = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+      const calcEl = document.getElementById('steel-calc-result');
+      if (calcEl) calcEl.innerHTML = renderSteelCalcResult();
+    }
+
+    function addSteelQtyDelta(delta) {
+      steelQty = Math.round(((parseFloat(steelQty) || 0) + delta) * 100) / 100;
+      const input = document.getElementById('steel-qty-input');
+      if (input) input.value = steelQty;
+      const calcEl = document.getElementById('steel-calc-result');
+      if (calcEl) calcEl.innerHTML = renderSteelCalcResult();
+    }
+
+    function renderSteelExpanded(item) {
+      const activeSpec = STEEL_SPECS.find(s => s.dia === selectedSteelDia) || STEEL_SPECS[5];
+
+      return `
+        <div class="border-t border-slate-100 bg-slate-50/70 p-3.5 sm:p-4 space-y-3.5 expand-content">
+          <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-2.5 text-xs text-indigo-900">
+            <span class="font-bold">Công thức trọng lượng 1 cây 11.7m:</span> <code class="font-mono bg-white px-1.5 py-0.5 rounded border border-indigo-200">d × d / 162 × 11.7</code>
+          </div>
+
+          <div class="bg-white rounded-xl border border-slate-200 overflow-hidden">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-100 text-slate-600 border-b border-slate-200">
+                  <th class="py-2 px-2.5 font-bold">Đ.kính</th>
+                  <th class="py-2 px-2 font-bold">Đơn giá</th>
+                  <th class="py-2 px-2 text-right font-bold">1 cây 11.7m</th>
+                  <th class="py-2 px-2.5 text-right font-bold">Quy ra đ/kg</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${STEEL_SPECS.map(s => {
+                  const p = prices[s.priceKey]?.price || 0;
+                  const pricePerKg = s.weightPerBar ? (p / s.weightPerBar) : p;
+                  const isSel = s.dia === selectedSteelDia;
+                  return `
+                    <tr
+                      onclick="selectSteelDia('${s.dia}')"
+                      class="cursor-pointer transition ${isSel ? 'bg-blue-50/90 font-semibold' : 'hover:bg-slate-50'}"
+                    >
+                      <td class="py-2 px-2.5">
+                        <span class="px-2 py-0.5 rounded font-bold ${isSel ? 'bg-[#0f4c81] text-white' : 'bg-slate-100 text-slate-800'}">${s.dia}</span>
+                      </td>
+                      <td class="py-2 px-2 font-bold text-slate-900 whitespace-nowrap">
+                        ${formatNumber(p, 0)} đ/${s.unit}
+                      </td>
+                      <td class="py-2 px-2 text-right text-slate-600 whitespace-nowrap">
+                        ${s.weightPerBar ? `${s.weightPerBar} kg` : 'Cuộn (kg)'}
+                      </td>
+                      <td class="py-2 px-2.5 text-right text-slate-500 whitespace-nowrap">
+                        ~${formatNumber(pricePerKg, 0)} đ/kg
+                      </td>
+                    </tr>
+                  `;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="bg-white rounded-xl border border-blue-200 p-3 shadow-2xs space-y-3">
+            <div class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <span class="text-base">🧮</span>
+              <span>Tính nhanh khối lượng &amp; tiền thép:</span>
+            </div>
+
+            <div class="grid grid-cols-4 gap-1.5">
+              ${STEEL_SPECS.map(s => `
+                <button
+                  type="button"
+                  onclick="selectSteelDia('${s.dia}')"
+                  class="py-2 rounded-lg text-xs font-bold border transition ${
+                    s.dia === selectedSteelDia
+                      ? 'bg-[#0f4c81] text-white border-[#0f4c81] shadow-xs'
+                      : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
+                  }"
+                >${s.dia}</button>
+              `).join('')}
+            </div>
+
+            <div>
+              <label for="steel-qty-input" class="block text-[11px] font-semibold text-slate-500 mb-1">
+                Nhập số lượng (${activeSpec.unit === 'cây' ? 'số cây 11.7m' : 'số kg'}):
+              </label>
+              <div class="flex items-center gap-2">
+                <input
+                  id="steel-qty-input"
+                  type="number"
+                  inputmode="decimal"
+                  step="any"
+                  min="0"
+                  value="${steelQty}"
+                  oninput="updateSteelQty(this.value)"
+                  class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-base font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#0f4c81] focus:bg-white"
+                />
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="addSteelQtyDelta(1)" class="px-2.5 py-2.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-bold text-slate-700 border border-slate-200">+1</button>
+                  <button type="button" onclick="addSteelQtyDelta(10)" class="px-2.5 py-2.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-bold text-slate-700 border border-slate-200">+10</button>
+                  <button type="button" onclick="addSteelQtyDelta(50)" class="px-2.5 py-2.5 bg-slate-100 hover:bg-slate-200 rounded-xl text-xs font-bold text-slate-700 border border-slate-200">+50</button>
+                </div>
+              </div>
+            </div>
+
+            <div id="steel-calc-result">
+              ${renderSteelCalcResult()}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSteelCalcResult() {
+      const spec = STEEL_SPECS.find(s => s.dia === selectedSteelDia) || STEEL_SPECS[5];
+      const qty = parseFloat(steelQty) || 0;
+      const unitPrice = prices[spec.priceKey]?.price || 0;
+      const totalMoney = qty * unitPrice;
+      const totalWeightKg = spec.weightPerBar ? (qty * spec.weightPerBar) : qty;
+
+      return `
+        <div class="bg-blue-50/70 rounded-xl p-2.5 border border-blue-100 space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-600 font-medium">Quy cách chọn:</span>
+            <span class="font-bold text-slate-900">${spec.label} (${formatNumber(unitPrice, 0)} đ/${spec.unit})</span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-slate-600 font-medium">Tổng trọng lượng thép:</span>
+            <span class="font-extrabold text-[#0f4c81]">${formatNumber(totalWeightKg, 2)} kg</span>
+          </div>
+          <div class="pt-1.5 border-t border-blue-200/70 flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700">Thành tiền thép:</span>
+            <span class="text-base font-extrabold text-rose-600">${formatMoney(totalMoney)}</span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="addSteelToCart()"
+          class="mt-3 w-full py-3 px-4 bg-[#0f4c81] hover:bg-[#1d4ed8] active:scale-[0.99] text-white font-bold text-xs sm:text-sm rounded-xl shadow-xs flex items-center justify-center gap-2 transition"
+        >
+          <span class="text-base leading-none">+</span>
+          <span>Thêm thép ${spec.dia} vào Dự toán &amp; Tổng hợp</span>
+        </button>
+      `;
+    }
+
+    // =========================================================================
+    // 7. TAB DỰ TOÁN & BẢNG TỔNG HỢP VẬT TƯ
+    // =========================================================================
+    function updateCartBadge() {
+      const badge = document.getElementById('cartBadge');
+      const estBadge = document.getElementById('estimateBadge');
+      if (cart.length > 0) {
+        if (badge) {
+          badge.textContent = cart.length;
+          badge.classList.remove('hidden');
+        }
+        if (estBadge) {
+          estBadge.textContent = cart.length;
+          estBadge.classList.remove('hidden');
+        }
+      } else {
+        if (badge) badge.classList.add('hidden');
+        if (estBadge) estBadge.classList.add('hidden');
+      }
+    }
+
+    function selectWorkIntoEstimate(uid) {
+      const item = WORK_ITEMS.find(i => i.uid === uid);
+      if (!item) return;
+
+      if (item.type === 'steel') {
+        const spec = STEEL_SPECS.find(s => s.dia === selectedSteelDia) || STEEL_SPECS[5];
+        const existing = cart.find(c => c.type === 'steel' && c.dia === spec.dia);
+        if (existing) {
+          existing.qty = Math.round((existing.qty + 1) * 1000) / 1000;
+        } else {
+          cart.push({
+            id: 'cart_steel_' + spec.dia,
+            type: 'steel',
+            dia: spec.dia,
+            priceKey: spec.priceKey,
+            code: `CT_${spec.dia}`,
+            name: `Vật tư cốt thép ${spec.dia}${spec.weightPerBar ? ` (11.7m ≈ ${spec.weightPerBar}kg/cây)` : ''}`,
+            unit: spec.unit,
+            weightPerBar: spec.weightPerBar,
+            qty: 1
+          });
+        }
+        saveCart();
+        renderEstimateTab();
+        showToast(`Đã thêm thép ${spec.dia} vào Dự toán`);
+        return;
+      }
+
+      const existing = cart.find(c => c.type === 'standard' && c.uid === uid);
+      if (existing) {
+        existing.qty = Math.round((existing.qty + 1) * 10000) / 10000;
+      } else {
+        cart.push({
+          id: 'cart_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: 'standard',
+          uid: item.uid,
+          code: item.code,
+          name: item.name,
+          unit: item.unit,
+          qty: 1
+        });
+      }
+
+      saveCart();
+      renderEstimateTab();
+      showToast(`Đã thêm [${item.code}] vào Dự toán`);
+    }
+
+    function updateEstimateItemQty(id, rawVal) {
+      const parsed = parseFloat(rawVal);
+      const entry = cart.find(c => c.id === id);
+      if (!entry) return;
+      entry.qty = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+      saveCart();
+      renderEstimateWorksOnly();
+    }
+
+    function deltaEstimateItemQty(id, delta) {
+      const entry = cart.find(c => c.id === id);
+      if (!entry) return;
+      const next = Math.round(((parseFloat(entry.qty) || 0) + delta) * 1000) / 1000;
+      entry.qty = next < 0 ? 0 : next;
+      saveCart();
+      renderEstimateTab();
+    }
+
+    function changeEstimateSteelDia(id, newDia) {
+      const entry = cart.find(c => c.id === id && c.type === 'steel');
+      const spec = STEEL_SPECS.find(s => s.dia === newDia);
+      if (!entry || !spec) return;
+      entry.dia = spec.dia;
+      entry.priceKey = spec.priceKey;
+      entry.code = `CT_${spec.dia}`;
+      entry.name = `Vật tư cốt thép ${spec.dia}${spec.weightPerBar ? ` (11.7m ≈ ${spec.weightPerBar}kg/cây)` : ''}`;
+      entry.unit = spec.unit;
+      entry.weightPerBar = spec.weightPerBar;
+      saveCart();
+      renderEstimateTab();
+    }
+
+    function renderEstimateSearchResults() {
+      const container = document.getElementById('estimateSearchResults');
+      if (!container) return;
+
+      const results = matchWorkItemsByQuery(searchQuery, false);
+
+      if (results.length === 0) {
+        container.innerHTML = `
+          <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-center text-xs text-slate-500">
+            Không tìm thấy công tác phù hợp. Thử từ khóa khác (VD: <b>xay 100</b>, <b>bt200</b>, <b>vua</b>...)
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = results.map(item => {
+        const unitPrice = getWorkUnitPrice(item);
+        const inCart = item.type === 'steel'
+          ? cart.find(c => c.type === 'steel' && c.dia === selectedSteelDia)
+          : cart.find(c => c.type === 'standard' && c.uid === item.uid);
+
+        const priceText = item.type === 'steel'
+          ? 'Theo đ.kính'
+          : (unitPrice === null ? 'Chưa nhập giá' : formatMoney(unitPrice));
+
+        return `
+          <button
+            type="button"
+            onclick="selectWorkIntoEstimate('${item.uid}')"
+            class="w-full text-left p-2.5 rounded-xl border transition flex items-center justify-between gap-2.5 active:scale-[0.99] ${
+              inCart
+                ? 'bg-orange-50/70 border-orange-300 hover:bg-orange-50'
+                : 'bg-slate-50/80 border-slate-200/90 hover:bg-orange-50/50 hover:border-orange-300'
+            }"
+          >
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2 py-0.5 rounded bg-[#0F172A] text-white text-[10px] font-bold">${item.code}</span>
+                <span class="text-[11px] font-bold text-slate-600">(${item.unit})</span>
+                ${inCart ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">✓ Đã chọn (${formatNumber(inCart.qty, 2)})</span>` : ''}
+              </div>
+              <div class="font-bold text-slate-900 text-xs sm:text-sm mt-1 leading-snug line-clamp-2">
+                ${item.name}
+              </div>
+            </div>
+            <div class="shrink-0 flex items-center gap-2">
+              <div class="text-right">
+                <div class="text-xs font-extrabold text-[#EA580C]">${priceText}</div>
+                <div class="text-[10px] text-slate-400">/${item.unit}</div>
+              </div>
+              <span class="w-8 h-8 rounded-xl bg-[#EA580C] text-white font-black text-base flex items-center justify-center shadow-2xs shrink-0">+</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderEstimateWorksOnly() {
+      const { grandTotal, works } = computeAggregatedData();
+      document.getElementById('estimateGrandTotal').textContent = formatMoney(grandTotal);
+      document.getElementById('estimateWorkCount').textContent = `${works.length} hạng mục trong bảng dự toán`;
+
+      works.forEach(w => {
+        const subEl = document.getElementById(`est-line-total-${w.id}`);
+        if (subEl) subEl.textContent = formatMoney(w.totalCost);
+      });
+    }
+
+    function renderEstimateTab() {
+      renderEstimateSearchResults();
+
+      const { grandTotal, works } = computeAggregatedData();
+      document.getElementById('estimateGrandTotal').textContent = formatMoney(grandTotal);
+      document.getElementById('estimateWorkCount').textContent = `${works.length} hạng mục trong bảng dự toán`;
+
+      const hasItems = works.length > 0;
+      document.getElementById('btnClearEstimate').classList.toggle('hidden', !hasItems);
+      document.getElementById('btnViewMaterialsFromEst').classList.toggle('hidden', !hasItems);
+      document.getElementById('estimateListBox').classList.toggle('hidden', !hasItems);
+      document.getElementById('emptyEstimateState').classList.toggle('hidden', hasItems);
+
+      if (!hasItems) return;
+
+      document.getElementById('estimateWorksList').innerHTML = cart.map((entry, idx) => {
+        let unitPrice = 0;
+        let code = entry.code;
+        let name = entry.name;
+        let unit = entry.unit;
+
+        if (entry.type === 'standard') {
+          const item = WORK_ITEMS.find(i => i.uid === entry.uid);
+          if (!item) return '';
+          unitPrice = getWorkUnitPrice(item) || 0;
+          code = item.code;
+          name = item.name;
+          unit = item.unit;
+        } else if (entry.type === 'steel') {
+          unitPrice = prices[entry.priceKey]?.price || 0;
+        }
+
+        const lineTotal = (parseFloat(entry.qty) || 0) * unitPrice;
+
+        return `
+          <div class="p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2.5">
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-extrabold text-slate-400">#${idx + 1}</span>
+                  <span class="px-2 py-0.5 bg-[#0F172A] text-white text-[10px] font-bold rounded">${code}</span>
+                  <span class="text-[11px] font-semibold text-slate-500">Đơn giá: ${formatMoney(unitPrice)}/${unit}</span>
+                </div>
+                <div class="text-xs sm:text-sm font-bold text-slate-900 mt-1 leading-snug">${name}</div>
+              </div>
+              <button
+                type="button"
+                onclick="removeCartItem('${entry.id}')"
+                class="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition shrink-0"
+                aria-label="Xóa khỏi dự toán"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+
+            ${entry.type === 'steel' ? `
+              <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                <span class="text-[10px] font-bold text-slate-500 shrink-0">Loại thép:</span>
+                ${STEEL_SPECS.map(s => `
+                  <button
+                    type="button"
+                    onclick="changeEstimateSteelDia('${entry.id}', '${s.dia}')"
+                    class="px-2 py-1 rounded text-[11px] font-bold border transition ${
+                      s.dia === entry.dia ? 'bg-[#0F172A] text-white border-[#0F172A]' : 'bg-slate-50 text-slate-700 border-slate-200'
+                    }"
+                  >${s.dia}</button>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            <div class="flex items-center justify-between gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200/80">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-bold text-slate-600">KL (${unit}):</span>
+                <button type="button" onclick="deltaEstimateItemQty('${entry.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 active:scale-95">-</button>
+                <input
+                  type="number"
+                  inputmode="decimal"
+                  step="any"
+                  min="0"
+                  value="${entry.qty}"
+                  oninput="updateEstimateItemQty('${entry.id}', this.value)"
+                  onchange="renderEstimateTab()"
+                  class="w-20 px-2 py-1 bg-white border border-slate-300 rounded-lg text-center text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
+                />
+                <button type="button" onclick="deltaEstimateItemQty('${entry.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 active:scale-95">+</button>
+              </div>
+              <div class="text-right">
+                <div class="text-[10px] text-slate-400">Thành tiền</div>
+                <div id="est-line-total-${entry.id}" class="text-sm font-extrabold text-[#EA580C]">${formatMoney(lineTotal)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addStandardWorkToCart(uid) {
+      const item = WORK_ITEMS.find(i => i.uid === uid);
+      if (!item) return;
+      const qty = parseFloat(itemQuantities[uid]) || 0;
+      if (qty <= 0) {
+        showToast('Vui lòng nhập khối lượng lớn hơn 0');
+        return;
+      }
+
+      const existing = cart.find(c => c.type === 'standard' && c.uid === uid);
+      if (existing) {
+        existing.qty = Math.round((existing.qty + qty) * 10000) / 10000;
+      } else {
+        cart.push({
+          id: 'cart_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: 'standard',
+          uid: item.uid,
+          code: item.code,
+          name: item.name,
+          unit: item.unit,
+          qty: qty
+        });
+      }
+
+      saveCart();
+      showToast(`Đã thêm ${qty} ${item.unit} (${item.code}) vào Dự toán`);
+    }
+
+    function addSteelToCart() {
+      const spec = STEEL_SPECS.find(s => s.dia === selectedSteelDia);
+      if (!spec) return;
+      const qty = parseFloat(steelQty) || 0;
+      if (qty <= 0) {
+        showToast('Vui lòng nhập số lượng thép lớn hơn 0');
+        return;
+      }
+
+      const existing = cart.find(c => c.type === 'steel' && c.dia === spec.dia);
+      if (existing) {
+        existing.qty = Math.round((existing.qty + qty) * 1000) / 1000;
+      } else {
+        cart.push({
+          id: 'cart_steel_' + spec.dia,
+          type: 'steel',
+          dia: spec.dia,
+          priceKey: spec.priceKey,
+          code: `CT_${spec.dia}`,
+          name: `Vật tư cốt thép ${spec.dia}${spec.weightPerBar ? ` (11.7m ≈ ${spec.weightPerBar}kg/cây)` : ''}`,
+          unit: spec.unit,
+          weightPerBar: spec.weightPerBar,
+          qty: qty
+        });
+      }
+
+      saveCart();
+      showToast(`Đã thêm ${qty} ${spec.unit} thép ${spec.dia} vào Dự toán`);
+    }
+
+    function removeCartItem(id) {
+      cart = cart.filter(c => c.id !== id);
+      saveCart();
+      if (activeTab === 'estimate') renderEstimateTab();
+      if (activeTab === 'summary') renderSummaryTab();
+      showToast('Đã xóa hạng mục khỏi dự toán');
+    }
+
+    function confirmClearCart() {
+      openConfirmModal(
+        'Xóa toàn bộ bảng dự toán?',
+        'Tất cả công tác trong bảng Dự toán và Tổng hợp vật tư sẽ bị xóa sạch.',
+        () => {
+          cart = [];
+          saveCart();
+          if (activeTab === 'estimate') renderEstimateTab();
+          if (activeTab === 'summary') renderSummaryTab();
+          showToast('Đã xóa sạch bảng dự toán');
+        }
+      );
+    }
+
+    function computeAggregatedData() {
+      let grandTotal = 0;
+      const matMap = {};
+      const workDetails = [];
+
+      cart.forEach(entry => {
+        if (entry.type === 'standard') {
+          const item = WORK_ITEMS.find(i => i.uid === entry.uid);
+          if (!item) return;
+          const unitPrice = getWorkUnitPrice(item) || 0;
+          const lineCost = entry.qty * unitPrice;
+          grandTotal += lineCost;
+
+          workDetails.push({
+            id: entry.id,
+            code: item.code,
+            name: item.name,
+            unit: item.unit,
+            qty: entry.qty,
+            unitPrice: unitPrice,
+            totalCost: lineCost
+          });
+
+          item.materials.forEach(m => {
+            const key = m.priceKey;
+            const pObj = prices[key];
+            const uPrice = pObj?.price || 0;
+            const mQty = m.norm * entry.qty;
+            const mCost = mQty * uPrice;
+
+            if (!matMap[key]) {
+              matMap[key] = {
+                key: key,
+                code: pObj?.code || m.code,
+                name: pObj?.name || m.name,
+                unit: pObj?.unit || m.unit,
+                unitPrice: uPrice,
+                totalQty: 0,
+                totalCost: 0
+              };
+            }
+            matMap[key].totalQty += mQty;
+            matMap[key].totalCost += mCost;
+          });
+        } else if (entry.type === 'steel') {
+          const key = entry.priceKey;
+          const pObj = prices[key];
+          const uPrice = pObj?.price || 0;
+          const lineCost = entry.qty * uPrice;
+          grandTotal += lineCost;
+
+          const extraKg = entry.weightPerBar ? ` (≈ ${formatNumber(entry.qty * entry.weightPerBar, 1)} kg)` : '';
+
+          workDetails.push({
+            id: entry.id,
+            code: entry.code,
+            name: entry.name + extraKg,
+            unit: entry.unit,
+            qty: entry.qty,
+            unitPrice: uPrice,
+            totalCost: lineCost
+          });
+
+          if (!matMap[key]) {
+            matMap[key] = {
+              key: key,
+              code: pObj?.code || entry.dia,
+              name: pObj?.name || entry.name,
+              unit: pObj?.unit || entry.unit,
+              unitPrice: uPrice,
+              totalQty: 0,
+              totalCost: 0,
+              weightPerBar: entry.weightPerBar
+            };
+          }
+          matMap[key].totalQty += entry.qty;
+          matMap[key].totalCost += lineCost;
+        }
+      });
+
+      return {
+        grandTotal,
+        materials: Object.values(matMap),
+        works: workDetails
+      };
+    }
+
+    function renderSummaryTab() {
+      const { grandTotal, materials, works } = computeAggregatedData();
+
+      document.getElementById('summaryGrandTotal').textContent = formatMoney(grandTotal);
+      document.getElementById('summaryWorkCount').textContent = `${works.length} công tác đã chọn`;
+      document.getElementById('summaryMatCount').textContent = `${materials.length} loại vật tư gộp`;
+
+      const hasItems = works.length > 0;
+      document.getElementById('btnClearCart').classList.toggle('hidden', !hasItems);
+      document.getElementById('summaryActions').classList.toggle('hidden', !hasItems);
+      document.getElementById('aggregatedMaterialsBox').classList.toggle('hidden', !hasItems);
+      document.getElementById('selectedWorksBox').classList.toggle('hidden', !hasItems);
+      document.getElementById('emptyCartState').classList.toggle('hidden', hasItems);
+
+      if (!hasItems) return;
+
+      document.getElementById('aggregatedMaterialsList').innerHTML = materials.map(m => {
+        let subBadge = '';
+        if (m.key === 'xi') {
+          const bags = m.totalQty / 50;
+          subBadge = `<span class="inline-block mt-1 px-2 py-0.5 bg-amber-100 text-amber-900 rounded-md text-[11px] font-bold">Quy đổi: ≈ ${formatNumber(bags, 1)} bao (50kg)</span>`;
+        } else if (m.weightPerBar) {
+          const kg = m.totalQty * m.weightPerBar;
+          subBadge = `<span class="inline-block mt-1 px-2 py-0.5 bg-indigo-50 text-indigo-800 rounded-md text-[11px] font-bold">Trọng lượng: ≈ ${formatNumber(kg, 1)} kg</span>`;
+        }
+
+        return `
+          <div class="p-3.5 flex items-center justify-between gap-3">
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-mono bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">${m.code}</span>
+                <span class="font-bold text-slate-900 text-sm truncate">${m.name}</span>
+              </div>
+              <div class="text-xs text-slate-500 mt-0.5">
+                Đơn giá: ${formatNumber(m.unitPrice, 0)} đ/${m.unit}
+              </div>
+              ${subBadge}
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-sm sm:text-base font-extrabold text-[#0f4c81]">
+                ${formatNumber(m.totalQty, 3)} <span class="text-xs font-semibold text-slate-600">${m.unit}</span>
+              </div>
+              <div class="text-xs font-bold text-rose-600 mt-0.5">
+                ${formatMoney(m.totalCost)}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('selectedWorksList').innerHTML = works.map(w => `
+        <div class="p-3.5 flex items-start justify-between gap-3">
+          <div class="flex-1">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 bg-[#0f4c81] text-white text-[10px] font-bold rounded">${w.code}</span>
+              <span class="text-xs font-bold text-slate-800">KL: ${formatNumber(w.qty, 3)} ${w.unit}</span>
+            </div>
+            <div class="text-xs font-semibold text-slate-700 mt-1 leading-snug">${w.name}</div>
+            <div class="text-xs font-extrabold text-rose-600 mt-1">${formatMoney(w.totalCost)}</div>
+          </div>
+          <button
+            type="button"
+            onclick="removeCartItem('${w.id}')"
+            class="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition"
+            aria-label="Xóa công tác"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function copySummaryReport() {
+      const { grandTotal, materials, works } = computeAggregatedData();
+      if (works.length === 0) return;
+
+      let lines = [];
+      lines.push('📋 BẢNG DỰ TOÁN & TỔNG HỢP VẬT TƯ (XD79)');
+      lines.push('--------------------------------');
+      lines.push('1. HẠNG MỤC CÔNG VIỆC:');
+      works.forEach((w, idx) => {
+        lines.push(`${idx + 1}. [${w.code}] ${w.name}`);
+        lines.push(`   • KL: ${formatNumber(w.qty, 3)} ${w.unit} = ${formatMoney(w.totalCost)}`);
+      });
+
+      lines.push('');
+      lines.push('2. TỔNG HỢP VẬT TƯ CẦN GỌI:');
+      materials.forEach((m) => {
+        let extra = '';
+        if (m.key === 'xi') extra = ` (~${formatNumber(m.totalQty / 50, 1)} bao 50kg)`;
+        if (m.weightPerBar) extra = ` (~${formatNumber(m.totalQty * m.weightPerBar, 1)} kg)`;
+        lines.push(`- ${m.name}: ${formatNumber(m.totalQty, 3)} ${m.unit}${extra} -> ${formatMoney(m.totalCost)}`);
+      });
+
+      lines.push('--------------------------------');
+      lines.push(`💰 TỔNG CỘNG DỰ KIẾN: ${formatMoney(grandTotal)}`);
+
+      const textToCopy = lines.join('\n');
+
+      const textarea = document.createElement('textarea');
+      textarea.value = textToCopy;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('Đã sao chép bảng dự toán! Dán ngay vào Zalo');
+      } catch (err) {
+        showToast('Không thể sao chép tự động, vui lòng thử lại');
+      } finally {
+        document.body.removeChild(textarea);
+      }
+    }
+
+    // =========================================================================
+    // 8. QUẢN LÝ & CHỈNH SỬA ĐƠN GIÁ VẬT TƯ GỐC
+    // =========================================================================
+    function countLinkedWorks(priceKey) {
+      if (priceKey.startsWith('steel_')) return 1;
+      return WORK_ITEMS.filter(w => w.materials.some(m => m.priceKey === priceKey)).length;
+    }
+
+    function updateBasePrice(key, rawVal) {
+      const parsed = parseFloat(rawVal);
+      if (prices[key]) {
+        prices[key].price = isNaN(parsed) || parsed < 0 ? 0 : parsed;
+        savePrices();
+      }
+    }
+
+    function renderBasePricesTab() {
+      const q = removeVietnameseTones((document.getElementById('priceSearchInput')?.value || '').trim());
+      const listEl = document.getElementById('basePricesList');
+
+      const allItems = Object.entries(prices).map(([key, val]) => ({ key, ...val }));
+      const filtered = allItems.filter(p => {
+        if (!q) return true;
+        return (
+          removeVietnameseTones(p.name).includes(q) ||
+          removeVietnameseTones(p.code).includes(q) ||
+          removeVietnameseTones(p.category).includes(q)
+        );
+      });
+
+      const byCat = {};
+      filtered.forEach(item => {
+        if (!byCat[item.category]) byCat[item.category] = [];
+        byCat[item.category].push(item);
+      });
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="bg-white rounded-2xl p-6 text-center text-sm text-slate-500 border border-slate-200">
+            Không tìm thấy vật tư phù hợp.
+          </div>
+        `;
+        return;
+      }
+
+      listEl.innerHTML = Object.entries(byCat).map(([catName, items]) => `
+        <div class="bg-white rounded-2xl shadow-xs border border-slate-200 overflow-hidden">
+          <div class="px-4 py-2.5 bg-slate-50 border-b border-slate-200 font-bold text-xs uppercase tracking-wider text-[#0f4c81]">
+            ${catName}
+          </div>
+          <div class="divide-y divide-slate-100">
+            ${items.map(item => {
+              const defaultVal = DEFAULT_PRICES[item.key]?.price ?? item.price;
+              const isModified = !item.isCustom && item.price !== defaultVal;
+              const linkedCount = countLinkedWorks(item.key);
+              return `
+                <div class="p-3.5 flex items-center justify-between gap-3">
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span class="text-[10px] font-mono bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold">${item.code}</span>
+                      <span class="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-semibold">Áp dụng ${linkedCount} công tác</span>
+                      ${item.isCustom ? `<span class="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-bold">Tự thêm</span>` : ''}
+                      ${isModified ? `<span class="text-[10px] bg-orange-100 text-[#EA580C] px-1.5 py-0.5 rounded font-bold">Đã sửa</span>` : ''}
+                    </div>
+                    <div class="font-bold text-slate-900 text-sm mt-1 leading-snug">${item.name}</div>
+                    <div class="text-[11px] text-slate-400 mt-0.5 flex items-center gap-2">
+                      <span>ĐVT: ${item.unit}</span>
+                      ${item.isCustom && linkedCount === 0 ? `<button type="button" onclick="deleteCustomMaterial('${item.key}')" class="text-rose-600 font-semibold hover:underline">Xóa VT</button>` : ''}
+                    </div>
+                  </div>
+                  <div class="w-32 sm:w-36 shrink-0">
+                    <div class="relative">
+                      <input
+                        type="number"
+                        inputmode="numeric"
+                        min="0"
+                        value="${item.price}"
+                        oninput="updateBasePrice('${item.key}', this.value)"
+                        onchange="updateBasePrice('${item.key}', this.value); renderBasePricesTab(); showToast('Đã lưu & đồng bộ giá ${item.code}');"
+                        class="w-full pr-7 pl-2.5 py-2 bg-slate-50 border ${isModified ? 'border-[#EA580C] bg-orange-50/40' : 'border-slate-300'} rounded-xl text-right text-sm font-extrabold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white"
+                      />
+                      <span class="absolute inset-y-0 right-2.5 flex items-center text-xs font-bold text-slate-400 pointer-events-none">đ</span>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 9. THÊM VẬT TƯ MỚI & THÊM CÔNG TÁC MỚI
+    // =========================================================================
+    function openAddMaterialModal() {
+      document.getElementById('addMaterialForm').reset();
+      document.getElementById('addMaterialModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('newMatName').focus(), 100);
+    }
+
+    function closeAddMaterialModal() {
+      document.getElementById('addMaterialModal').classList.add('hidden');
+    }
+
+    function submitNewMaterial(e) {
+      e.preventDefault();
+      const name = document.getElementById('newMatName').value.trim();
+      const rawCode = document.getElementById('newMatCode').value.trim();
+      const unit = document.getElementById('newMatUnit').value.trim();
+      const priceVal = parseFloat(document.getElementById('newMatPrice').value) || 0;
+      const category = document.getElementById('newMatCategory').value;
+
+      if (!name || !unit) return;
+
+      const baseSlug = removeVietnameseTones(rawCode || name).replace(/[^a-z0-9*]+/g, '_').replace(/^_|_$/g, '') || 'vt';
+      let key = baseSlug;
+      let counter = 1;
+      while (prices[key]) {
+        key = `${baseSlug}_${counter++}`;
+      }
+
+      prices[key] = {
+        code: rawCode || key,
+        name: name,
+        unit: unit,
+        price: priceVal < 0 ? 0 : priceVal,
+        category: category,
+        isCustom: true
+      };
+
+      savePrices();
+      closeAddMaterialModal();
+      renderBasePricesTab();
+      showToast(`Đã thêm vật tư "${name}"`);
+    }
+
+    function deleteCustomMaterial(key) {
+      if (!prices[key] || !prices[key].isCustom) return;
+      const matName = prices[key].name;
+      openConfirmModal(
+        'Xóa vật tư tự thêm?',
+        `Bạn có chắc muốn xóa vật tư "${matName}" khỏi danh mục đơn giá?`,
+        () => {
+          delete prices[key];
+          savePrices();
+          renderBasePricesTab();
+          showToast(`Đã xóa vật tư "${matName}"`);
+        }
+      );
+    }
+
+    let workMatRowCounter = 0;
+
+    function openAddWorkModal() {
+      document.getElementById('addWorkForm').reset();
+      const container = document.getElementById('newWorkMaterialsContainer');
+      container.innerHTML = '';
+      workMatRowCounter = 0;
+      addWorkMaterialRow();
+      updateNewWorkPreviewPrice();
+      document.getElementById('addWorkModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('newWorkName').focus(), 100);
+    }
+
+    function closeAddWorkModal() {
+      document.getElementById('addWorkModal').classList.add('hidden');
+    }
+
+    function getMaterialOptionsHtml(selectedKey = '') {
+      return Object.entries(prices)
+        .filter(([k]) => !k.startsWith('steel_'))
+        .map(([k, v]) => `<option value="${k}" ${k === selectedKey ? 'selected' : ''}>${v.name} (${v.unit} - ${formatNumber(v.price, 0)}đ)</option>`)
+        .join('');
+    }
+
+    function addWorkMaterialRow(defaultKey = '', defaultNorm = '') {
+      const container = document.getElementById('newWorkMaterialsContainer');
+      const rowId = `wm_row_${++workMatRowCounter}`;
+      const rowDiv = document.createElement('div');
+      rowDiv.id = rowId;
+      rowDiv.className = 'flex items-center gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-200';
+      rowDiv.innerHTML = `
+        <select onchange="updateNewWorkPreviewPrice()" class="wm-select flex-1 min-w-0 px-2 py-2 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#EA580C]">
+          ${getMaterialOptionsHtml(defaultKey)}
+        </select>
+        <input
+          type="number"
+          inputmode="decimal"
+          step="any"
+          min="0"
+          required
+          value="${defaultNorm}"
+          oninput="updateNewWorkPreviewPrice()"
+          placeholder="Đ.mức"
+          class="wm-norm w-20 shrink-0 px-2 py-2 bg-white border border-slate-300 rounded-lg text-xs font-extrabold text-right text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
+        />
+        <button
+          type="button"
+          onclick="removeWorkMaterialRow('${rowId}')"
+          class="w-7 h-7 shrink-0 rounded-lg bg-slate-200/80 hover:bg-rose-100 text-slate-600 hover:text-rose-600 flex items-center justify-center text-xs font-bold transition"
+          title="Xóa dòng"
+        >✕</button>
+      `;
+      container.appendChild(rowDiv);
+      updateNewWorkPreviewPrice();
+    }
+
+    function removeWorkMaterialRow(rowId) {
+      const container = document.getElementById('newWorkMaterialsContainer');
+      if (container.children.length <= 1) {
+        showToast('Công tác cần ít nhất 1 vật tư định mức');
+        return;
+      }
+      const el = document.getElementById(rowId);
+      if (el) el.remove();
+      updateNewWorkPreviewPrice();
+    }
+
+    function updateNewWorkPreviewPrice() {
+      const rows = document.querySelectorAll('#newWorkMaterialsContainer > div');
+      let total = 0;
+      rows.forEach(row => {
+        const key = row.querySelector('.wm-select')?.value;
+        const norm = parseFloat(row.querySelector('.wm-norm')?.value) || 0;
+        const uPrice = prices[key]?.price || 0;
+        total += norm * uPrice;
+      });
+      const previewEl = document.getElementById('newWorkPreviewPrice');
+      if (previewEl) previewEl.textContent = formatMoney(total);
+    }
+
+    function submitNewWork(e) {
+      e.preventDefault();
+      const name = document.getElementById('newWorkName').value.trim();
+      const code = document.getElementById('newWorkCode').value.trim();
+      const unit = document.getElementById('newWorkUnit').value.trim();
+      const group = document.getElementById('newWorkGroup').value;
+
+      if (!name || !code || !unit) return;
+
+      const rows = document.querySelectorAll('#newWorkMaterialsContainer > div');
+      const materials = [];
+      rows.forEach(row => {
+        const key = row.querySelector('.wm-select')?.value;
+        const norm = parseFloat(row.querySelector('.wm-norm')?.value) || 0;
+        const pObj = prices[key];
+        if (pObj && norm > 0) {
+          materials.push({
+            priceKey: key,
+            code: pObj.code,
+            name: pObj.name,
+            unit: pObj.unit,
+            norm: norm
+          });
+        }
+      });
+
+      if (materials.length === 0) {
+        showToast('Vui lòng nhập định mức vật tư lớn hơn 0');
+        return;
+      }
+
+      const uid = 'custom_' + Date.now();
+      const newWork = {
+        uid: uid,
+        code: code,
+        group: group,
+        name: name,
+        unit: unit,
+        isCustom: true,
+        materials: materials
+      };
+
+      WORK_ITEMS.unshift(newWork);
+      saveCustomWorks();
+      updateHeaderTotalCount();
+      renderGroupChips();
+      expandedUid = uid;
+      itemQuantities[uid] = 1;
+      closeAddWorkModal();
+      renderWorkList(false);
+      renderEstimateSearchResults();
+      showToast(`Đã thêm công tác "${code}"`);
+    }
+
+    function deleteCustomWork(uid) {
+      const idx = WORK_ITEMS.findIndex(w => w.uid === uid && w.isCustom);
+      if (idx === -1) return;
+      const work = WORK_ITEMS[idx];
+      openConfirmModal(
+        'Xóa công tác tự thêm?',
+        `Bạn có chắc muốn xóa công tác [${work.code}] ${work.name}?`,
+        () => {
+          WORK_ITEMS.splice(idx, 1);
+          if (expandedUid === uid) expandedUid = null;
+          saveCustomWorks();
+          updateHeaderTotalCount();
+          renderGroupChips();
+          renderWorkList(false);
+          renderEstimateSearchResults();
+          showToast(`Đã xóa công tác "${work.code}"`);
+        }
+      );
+    }
+
+    // =========================================================================
+    // 10. SAO LƯU & KHÔI PHỤC DỮ LIỆU KHI ĐỔI ĐIỆN THOẠI MỚI
+    // =========================================================================
+    function buildBackupPayload() {
+      return {
+        app: 'XD79_DINHMUC',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        prices: prices,
+        customWorks: WORK_ITEMS.filter(w => w.isCustom)
+      };
+    }
+
+    function downloadBackupFile() {
+      try {
+        const jsonStr = JSON.stringify(buildBackupPayload(), null, 2);
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        const dateTag = new Date().toISOString().slice(0, 10);
+        a.href = url;
+        a.download = `XD79_DinhMuc_Backup_${dateTag}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Đã lưu tệp JSON về điện thoại!');
+      } catch (e) {
+        showToast('Không thể tải tệp, vui lòng thử lại');
+      }
+    }
+
+    function openRestoreModal() {
+      document.getElementById('restoreFileInput').value = '';
+      document.getElementById('restoreModal').classList.remove('hidden');
+    }
+
+    function closeRestoreModal() {
+      document.getElementById('restoreModal').classList.add('hidden');
+    }
+
+    function processRestoreData(rawText) {
+      try {
+        const data = JSON.parse(rawText.trim());
+        if (!data || data.app !== 'XD79_DINHMUC' || !data.prices) {
+          showToast('Tệp sao lưu không đúng định dạng XD79!');
+          return;
+        }
+
+        const restoredPrices = JSON.parse(JSON.stringify(DEFAULT_PRICES));
+        for (const k in data.prices) {
+          if (restoredPrices[k] && typeof data.prices[k].price === 'number') {
+            restoredPrices[k].price = data.prices[k].price;
+          } else if (!restoredPrices[k] && data.prices[k] && data.prices[k].isCustom) {
+            restoredPrices[k] = data.prices[k];
+          }
+        }
+        prices = restoredPrices;
+        savePrices();
+
+        for (let i = WORK_ITEMS.length - 1; i >= 0; i--) {
+          if (WORK_ITEMS[i].isCustom) WORK_ITEMS.splice(i, 1);
+        }
+        if (Array.isArray(data.customWorks)) {
+          data.customWorks.slice().reverse().forEach(w => {
+            WORK_ITEMS.unshift({ ...w, isCustom: true });
+          });
+        }
+        saveCustomWorks();
+
+        updateHeaderTotalCount();
+        renderGroupChips();
+        renderBasePricesTab();
+        renderEstimateTab();
+        closeRestoreModal();
+        showToast('Khôi phục thành công toàn bộ dữ liệu cũ!');
+      } catch (e) {
+        showToast('Lỗi đọc tệp JSON: Vui lòng chọn đúng tệp sao lưu');
+      }
+    }
+
+    function handleRestoreFileUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        processRestoreData(e.target.result);
+      };
+      reader.readAsText(file);
+    }
+
+    // =========================================================================
+    // 11. KHỞI TẠO SỰ KIỆN & RENDER BAN ĐẦU
+    // =========================================================================
+    document.getElementById('searchInput').addEventListener('input', (e) => {
+      searchQuery = e.target.value;
+      document.getElementById('clearSearchBtn').classList.toggle('hidden', !searchQuery);
+      renderEstimateSearchResults();
+    });
+
+    document.getElementById('clearSearchBtn').addEventListener('click', () => {
+      searchQuery = '';
+      const input = document.getElementById('searchInput');
+      input.value = '';
+      document.getElementById('clearSearchBtn').classList.add('hidden');
+      input.focus();
+      renderEstimateSearchResults();
+    });
+
+    document.getElementById('priceSearchInput').addEventListener('input', () => {
+      renderBasePricesTab();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHeaderTotalCount();
+      renderGroupChips();
+      renderWorkList(false);
+      renderEstimateTab();
+      updateCartBadge();
+    });
+  </script>
+</body>
+</html>
