@@ -306,19 +306,6 @@
         </div>
       </div>
 
-      <!-- Danh sách các công tác đã thêm -->
-      <div id="selectedWorksBox" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
-          <h2 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
-            <span class="w-2 h-2 rounded-full bg-[#0F172A]"></span>
-            CHI TIẾT CÁC CÔNG TÁC ĐÃ TÍNH
-          </h2>
-        </div>
-        <div id="selectedWorksList" class="divide-y divide-slate-100">
-          <!-- Render động -->
-        </div>
-      </div>
-
       <!-- Trạng thái giỏ trống -->
       <div id="emptyCartState" class="bg-white rounded-2xl p-8 text-center shadow-sm border border-slate-200">
         <div class="w-14 h-14 rounded-2xl bg-orange-50 text-[#EA580C] flex items-center justify-center mx-auto mb-3 text-2xl">📋</div>
@@ -1525,12 +1512,10 @@
       document.getElementById('btnClearCart').classList.toggle('hidden', !hasItems);
       document.getElementById('summaryActions').classList.toggle('hidden', !hasItems);
       document.getElementById('aggregatedMaterialsBox').classList.toggle('hidden', !hasItems);
-      document.getElementById('selectedWorksBox').classList.toggle('hidden', !hasItems);
       document.getElementById('emptyCartState').classList.toggle('hidden', hasItems);
 
       if (!hasItems) {
         document.getElementById('aggregatedMaterialsList').innerHTML = '';
-        document.getElementById('selectedWorksList').innerHTML = '';
         return;
       }
 
@@ -1538,35 +1523,14 @@
         .map(
           (m, i) => `
           <div class="p-3.5 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <span class="text-xs font-black text-slate-400">${i + 1}.</span>
-                <span class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(m.name)}</span>
-              </div>
-              <div class="text-[11px] text-slate-500 mt-0.5">
-                Đơn giá gốc: <b>${formatVND(m.unitPrice)}</b> / ${escapeHtml(m.unit)}
-              </div>
+            <div class="min-w-0 flex items-center gap-1.5">
+              <span class="text-xs font-black text-slate-400 shrink-0">${i + 1}.</span>
+              <span class="text-xs sm:text-sm font-bold text-slate-900 truncate">${escapeHtml(m.name)}</span>
             </div>
             <div class="text-right shrink-0">
               <div class="text-xs sm:text-sm font-black text-[#EA580C]">${formatQty(m.totalQty)} ${escapeHtml(m.unit)}</div>
               <div class="text-xs font-bold text-slate-700">${formatVND(m.totalCost)}</div>
             </div>
-          </div>
-        `
-        )
-        .join('');
-
-      document.getElementById('selectedWorksList').innerHTML = entries
-        .map(
-          ({ work, qty, breakdown, totalCost }) => `
-          <div class="p-3.5 flex items-center justify-between gap-2">
-            <div class="min-w-0">
-              <div class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(work.code)} • ${escapeHtml(work.name)}</div>
-              <div class="text-[11px] text-slate-500 mt-0.5">
-                KL: <b>${formatQty(qty)}</b> ${escapeHtml(work.unit)} × ${formatVND(breakdown.unitPriceTotal)}
-              </div>
-            </div>
-            <div class="text-xs sm:text-sm font-extrabold text-[#0F172A] shrink-0">${formatVND(totalCost)}</div>
           </div>
         `
         )
@@ -1822,7 +1786,7 @@
         ? aggregatedMaterials.map((m, idx) => ({
             stt: String(idx + 1),
             label: m.name,
-            sub: `ĐG: ${formatVND(m.unitPrice)}/${m.unit}`,
+            sub: '',
             qty: `${formatQty(m.totalQty)} ${m.unit}`,
             amount: formatVND(m.totalCost)
           }))
@@ -1835,7 +1799,7 @@
           }));
 
       const width = 820;
-      const rowHeight = 64;
+      const rowHeight = isMatMode ? 54 : 64;
       const headerHeight = 128;
       const footerHeight = 92;
       const height = headerHeight + rows.length * rowHeight + footerHeight + 24;
@@ -1871,20 +1835,23 @@
 
         ctx.fillStyle = '#0F172A';
         ctx.font = 'bold 15px Inter, sans-serif';
-        ctx.fillText(`${r.stt}. ${truncateCanvasText(ctx, r.label, 420)}`, 34, y + 24);
-
-        ctx.fillStyle = '#64748B';
-        ctx.font = '12px Inter, sans-serif';
-        ctx.fillText(r.sub, 34, y + 45);
+        if (r.sub) {
+          ctx.fillText(`${r.stt}. ${truncateCanvasText(ctx, r.label, 420)}`, 34, y + 24);
+          ctx.fillStyle = '#64748B';
+          ctx.font = '12px Inter, sans-serif';
+          ctx.fillText(r.sub, 34, y + 45);
+        } else {
+          ctx.fillText(`${r.stt}. ${truncateCanvasText(ctx, r.label, 420)}`, 34, y + 31);
+        }
 
         ctx.fillStyle = '#EA580C';
         ctx.font = 'bold 14px Inter, sans-serif';
         ctx.textAlign = 'right';
-        ctx.fillText(r.qty, 610, y + 26);
+        ctx.fillText(r.qty, 610, r.sub ? y + 26 : y + 31);
 
         ctx.fillStyle = '#0F172A';
         ctx.font = 'bold 15px Inter, sans-serif';
-        ctx.fillText(r.amount, width - 34, y + 26);
+        ctx.fillText(r.amount, width - 34, r.sub ? y + 26 : y + 31);
         ctx.textAlign = 'left';
 
         y += rowHeight;
