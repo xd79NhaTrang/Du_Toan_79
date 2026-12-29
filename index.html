@@ -1274,6 +1274,29 @@
       showToast('Đã xóa hạng mục khỏi bảng dự toán');
     }
 
+    function copyWorkItem(workId) {
+      const source = works.find((w) => w.id === workId);
+      if (!source) return;
+
+      const cloned = structuredClone(source);
+      cloned.id = 'w_' + Date.now();
+      cloned.code = `${source.code}_COPY`;
+      cloned.name = `${source.name} (Bản sao)`;
+
+      const sourceIdx = works.findIndex((w) => w.id === workId);
+      if (sourceIdx !== -1) {
+        works.splice(sourceIdx + 1, 0, cloned);
+      } else {
+        works.unshift(cloned);
+      }
+
+      saveWorks();
+      renderGroupChips();
+      renderAll();
+      openEditWorkModal(cloned.id);
+      showToast(`Đã copy "${source.code}" → mở khung chỉnh sửa bản sao`);
+    }
+
     function confirmDeleteWork(workId) {
       const work = works.find((w) => w.id === workId);
       if (!work) return;
@@ -1470,6 +1493,14 @@
                     <div class="text-[10px] text-slate-400">Đơn giá / ${escapeHtml(w.unit)}</div>
                   </div>
                   <div class="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onclick="copyWorkItem('${escapeAttr(w.id)}')"
+                      class="px-2 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-700 text-[11px] font-bold border border-emerald-200 transition"
+                      title="Nhân bản công tác này"
+                    >
+                      Copy
+                    </button>
                     <button
                       type="button"
                       onclick="openEditWorkModal('${escapeAttr(w.id)}')"
