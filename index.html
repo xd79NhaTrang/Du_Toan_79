@@ -314,7 +314,7 @@
         <div class="w-14 h-14 rounded-2xl bg-orange-50 text-[#EA580C] flex items-center justify-center mx-auto mb-3 text-2xl">📋</div>
         <h3 class="font-bold text-slate-800 text-base">Chưa có công tác nào trong bảng tổng hợp</h3>
         <p class="text-xs text-slate-500 mt-1.5 leading-relaxed max-w-xs mx-auto">
-          Chọn công tác ở mục <b>Dự toán</b> hoặc nhập khối lượng ở mục <b>Định mức</b> để tự động cộng dồn toàn bộ vật tư cần gọi.
+          Chọn công tác và nhập khối lượng ở mục <b>Dự toán</b> để tự động cộng dồn toàn bộ vật tư cần gọi.
         </p>
         <button
           onclick="switchTab('estimate')"
@@ -1463,8 +1463,6 @@
       listEl.innerHTML = filtered
         .map((w) => {
           const bd = calcWorkUnitBreakdown(w);
-          const estItem = estimateMap[w.id];
-          const currentQty = estItem ? estItem.qty : '';
           const normLines = bd.matDetails
             .map(
               (md) => `
@@ -1536,53 +1534,10 @@
               <ul class="bg-slate-50/60 rounded-xl px-3 py-1.5 border border-slate-100">
                 ${normLines || '<li class="text-xs text-slate-400 py-1">Chưa khai báo vật tư</li>'}
               </ul>
-
-              <div class="flex items-center gap-2 pt-0.5">
-                <input
-                  type="number"
-                  inputmode="decimal"
-                  min="0"
-                  step="any"
-                  placeholder="Nhập KL (${escapeHtml(w.unit)})"
-                  value="${currentQty}"
-                  onchange="setWorkQtyFromLookup('${escapeAttr(w.id)}', this.value)"
-                  class="flex-1 px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white"
-                />
-                <button
-                  type="button"
-                  onclick="addWorkToEstimate('${escapeAttr(w.id)}')"
-                  class="px-3.5 py-2 bg-[#EA580C] hover:bg-orange-600 active:scale-95 text-white text-xs font-bold rounded-xl shadow-xs shrink-0 transition"
-                >
-                  ${estItem ? 'Đã chọn ✓' : '+ Vào dự toán'}
-                </button>
-              </div>
             </div>
           `;
         })
         .join('');
-    }
-
-    function setWorkQtyFromLookup(workId, valStr) {
-      const num = parseFloat(valStr);
-      if (isNaN(num) || num <= 0) {
-        if (estimateMap[workId]) {
-          delete estimateMap[workId];
-          saveEstimateItems();
-          renderBadges();
-          renderEstimateTab();
-          renderSummaryTab();
-        }
-        return;
-      }
-      estimateMap[workId] = {
-        qty: num,
-        expanded: estimateMap[workId] ? estimateMap[workId].expanded : false
-      };
-      saveEstimateItems();
-      renderBadges();
-      renderEstimateTab();
-      renderSummaryTab();
-      showToast('Đã cập nhật khối lượng vào bảng dự toán');
     }
 
     function renderSummaryTab() {
