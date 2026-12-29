@@ -611,13 +611,13 @@
     </div>
   </div>
 
-  <!-- MODAL THÊM CÔNG TÁC MỚI -->
+  <!-- MODAL THÊM / SỬA CÔNG TÁC -->
   <div id="addWorkModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
     <div class="bg-white w-full max-w-lg rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-100 expand-content max-h-[92vh] overflow-y-auto">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100">
         <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
-          <span class="w-7 h-7 rounded-lg bg-orange-100 text-[#EA580C] flex items-center justify-center font-black">+</span>
-          <span>Thêm Công Tác &amp; Định Mức Mới</span>
+          <span id="addWorkModalIcon" class="w-7 h-7 rounded-lg bg-orange-100 text-[#EA580C] flex items-center justify-center font-black">+</span>
+          <span id="addWorkModalTitle">Thêm Công Tác &amp; Định Mức Mới</span>
         </h3>
         <button type="button" onclick="closeAddWorkModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
       </div>
@@ -672,7 +672,7 @@
           <button type="button" onclick="closeAddWorkModal()" class="py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition">
             Hủy
           </button>
-          <button type="submit" class="py-2.5 px-4 bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-sm rounded-xl shadow-sm transition">
+          <button type="submit" id="btnSubmitWorkModal" class="py-2.5 px-4 bg-[#0F172A] hover:bg-slate-800 text-white font-bold text-sm rounded-xl shadow-sm transition">
             Lưu công tác
           </button>
         </div>
@@ -892,6 +892,7 @@
     let searchQuery = '';
     let priceFilterQuery = '';
     let pendingConfirmAction = null;
+    let editingWorkId = null;
     let lastExportedImageDataUrl = '';
     let lastExportedFilename = 'XD79_DuToan.png';
 
@@ -912,7 +913,6 @@
         if (!raw) return structuredClone(DEFAULT_WORKS);
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed) || parsed.length === 0) return structuredClone(DEFAULT_WORKS);
-        // Tự động bổ sung bt300 nếu người dùng đã lưu danh sách cũ
         if (!parsed.some((w) => w.id === 'w_bt_m300_da12' || String(w.code || '').toLowerCase() === 'bt300')) {
           const bt300 = DEFAULT_WORKS.find((w) => w.id === 'w_bt_m300_da12');
           if (bt300) parsed.push(structuredClone(bt300));
@@ -1469,14 +1469,24 @@
                     <div class="text-sm sm:text-base font-black text-[#EA580C]">${formatVND(bd.unitPriceTotal)}</div>
                     <div class="text-[10px] text-slate-400">Đơn giá / ${escapeHtml(w.unit)}</div>
                   </div>
-                  <button
-                    type="button"
-                    onclick="confirmDeleteWork('${escapeAttr(w.id)}')"
-                    class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-600 text-[11px] font-bold border border-rose-200 transition"
-                    title="Xóa công tác"
-                  >
-                    Xóa
-                  </button>
+                  <div class="flex items-center gap-1">
+                    <button
+                      type="button"
+                      onclick="openEditWorkModal('${escapeAttr(w.id)}')"
+                      class="px-2 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 active:scale-95 text-sky-700 text-[11px] font-bold border border-sky-200 transition"
+                      title="Sửa công tác"
+                    >
+                      Sửa
+                    </button>
+                    <button
+                      type="button"
+                      onclick="confirmDeleteWork('${escapeAttr(w.id)}')"
+                      class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-600 text-[11px] font-bold border border-rose-200 transition"
+                      title="Xóa công tác"
+                    >
+                      Xóa
+                    </button>
+                  </div>
                 </div>
               </div>
 
@@ -1677,6 +1687,10 @@
     }
 
     function openAddWorkModal() {
+      editingWorkId = null;
+      document.getElementById('addWorkModalIcon').textContent = '+';
+      document.getElementById('addWorkModalTitle').textContent = 'Thêm Công Tác & Định Mức Mới';
+      document.getElementById('btnSubmitWorkModal').textContent = 'Lưu công tác';
       document.getElementById('addWorkForm').reset();
       document.getElementById('newWorkLaborMachine').value = '0';
       document.getElementById('newWorkMaterialsRows').innerHTML = '';
@@ -1684,15 +1698,45 @@
       document.getElementById('addWorkModal').classList.remove('hidden');
     }
 
+    function openEditWorkModal(workId) {
+      const work = works.find((w) => w.id === workId);
+      if (!work) return;
+
+      editingWorkId = work.id;
+      document.getElementById('addWorkModalIcon').textContent = '✎';
+      document.getElementById('addWorkModalTitle').textContent = 'Sửa Công Tác & Định Mức';
+      document.getElementById('btnSubmitWorkModal').textContent = 'Lưu thay đổi';
+
+      document.getElementById('newWorkName').value = work.name || '';
+      document.getElementById('newWorkCode').value = work.code || '';
+      document.getElementById('newWorkUnit').value = work.unit || '';
+      document.getElementById('newWorkGroup').value = work.group || 'Xây';
+      document.getElementById('newWorkLaborMachine').value = (Number(work.labor) || 0) + (Number(work.machine) || 0);
+
+      const container = document.getElementById('newWorkMaterialsRows');
+      container.innerHTML = '';
+      if (Array.isArray(work.materials) && work.materials.length > 0) {
+        work.materials.forEach((m) => addNewWorkMaterialRow(m.code, m.qty));
+      } else {
+        addNewWorkMaterialRow();
+      }
+
+      document.getElementById('addWorkModal').classList.remove('hidden');
+    }
+
     function closeAddWorkModal() {
+      editingWorkId = null;
       document.getElementById('addWorkModal').classList.add('hidden');
     }
 
-    function addNewWorkMaterialRow() {
+    function addNewWorkMaterialRow(selectedCode = '', qtyValue = '') {
       const container = document.getElementById('newWorkMaterialsRows');
       const matList = Object.values(materials);
       const optionsHtml = matList
-        .map((m) => `<option value="${escapeAttr(m.code)}">${escapeHtml(m.name)} (${escapeHtml(m.unit)})</option>`)
+        .map(
+          (m) =>
+            `<option value="${escapeAttr(m.code)}" ${m.code === selectedCode ? 'selected' : ''}>${escapeHtml(m.name)} (${escapeHtml(m.unit)})</option>`
+        )
         .join('');
 
       const row = document.createElement('div');
@@ -1707,6 +1751,7 @@
           min="0"
           step="any"
           placeholder="Định mức"
+          value="${qtyValue !== '' && qtyValue !== null && qtyValue !== undefined ? qtyValue : ''}"
           class="w-24 px-2.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-bold text-slate-900 new-work-mat-qty focus:outline-none focus:ring-2 focus:ring-[#EA580C]"
         />
         <button
@@ -1741,6 +1786,28 @@
           matList.push({ code: mCode, qty: mQty });
         }
       });
+
+      if (editingWorkId) {
+        const idx = works.findIndex((w) => w.id === editingWorkId);
+        if (idx !== -1) {
+          works[idx] = {
+            ...works[idx],
+            code,
+            name,
+            unit,
+            group,
+            labor: laborMachine,
+            machine: 0,
+            materials: matList
+          };
+        }
+        saveWorks();
+        closeAddWorkModal();
+        renderGroupChips();
+        renderAll();
+        showToast(`Đã cập nhật công tác "${code}"`);
+        return;
+      }
 
       const newWork = {
         id: 'w_' + Date.now(),
