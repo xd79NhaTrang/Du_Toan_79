@@ -374,19 +374,28 @@
         <span>Lưu &amp; Áp dụng bảng đơn giá</span>
       </button>
 
-      <!-- KHỐI SAO LƯU & CHUYỂN DỮ LIỆU SANG ĐIỆN THOẠI MỚI -->
+      <!-- KHỐI HƯỚNG DẪN CẬP NHẬT JSON THÀNH CODE HTML LÊN GITHUB -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
         <div class="flex items-start gap-2.5">
-          <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center shrink-0 font-bold text-lg">
-            📲
+          <div class="w-9 h-9 rounded-xl bg-orange-50 text-[#EA580C] flex items-center justify-center shrink-0 font-bold text-lg">
+            📖
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-sm">Sao lưu &amp; Chuyển dữ liệu sang máy mới</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Hướng dẫn cập nhật JSON thành HTML lên GitHub</h3>
             <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
-              Tải tệp sao lưu <b>.json</b> chứa toàn bộ đơn giá đã sửa và công tác tự thêm để lưu lên Zalo/Drive hoặc nạp sang điện thoại khác.
+              Thực hiện theo các bước dưới đây để đưa định mức &amp; đơn giá mới nhất vào thẳng mã nguồn <code class="font-mono text-slate-700 bg-slate-100 px-1 rounded">index.html</code> trên GitHub:
             </p>
           </div>
         </div>
+
+        <ol class="text-xs text-slate-700 space-y-1.5 list-decimal pl-5 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
+          <li>Sau khi sửa xong Đơn giá / Định mức, bấm nút <b>Copy code JS</b> bên dưới (hoặc bấm <b>Lưu tệp JSON</b> để sao lưu dự phòng).</li>
+          <li>Mở kho chứa dự án của bạn trên GitHub → chọn file <code class="font-mono text-slate-900 font-bold">index.html</code> → bấm biểu tượng cây bút (<b>Edit this file</b>).</li>
+          <li>Tìm 2 biến <code class="font-mono text-slate-900 font-bold">DEFAULT_MATERIALS</code> và <code class="font-mono text-slate-900 font-bold">DEFAULT_WORKS</code>, xóa phần cũ và dán đoạn code JS vừa copy đè vào.</li>
+          <li>Đổi hậu tố phiên bản ở <code class="font-mono text-slate-900 font-bold">STORAGE_KEYS</code> (ví dụ từ <code class="font-mono text-slate-900 font-bold">V2</code> lên <code class="font-mono text-slate-900 font-bold">V3</code>) để trình duyệt máy cũ tự tải dữ liệu mới.</li>
+          <li>Cuộn xuống dưới cùng bấm <b>Commit changes...</b> → đợi khoảng 30 giây là trang web online tự cập nhật!</li>
+        </ol>
+
         <div class="grid grid-cols-2 gap-2.5">
           <button
             type="button"
@@ -398,24 +407,13 @@
           </button>
           <button
             type="button"
-            onclick="openRestoreModal()"
-            class="py-2.5 px-3 bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-800 font-bold text-xs rounded-xl border border-slate-300 flex items-center justify-center gap-1.5 transition"
+            onclick="copyDefaultJsCode()"
+            class="py-2.5 px-3 bg-[#0F172A] hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-xs rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition"
           >
-            <span>📂</span>
-            <span>Mở tệp khôi phục</span>
+            <span>📋</span>
+            <span>Copy code JS</span>
           </button>
         </div>
-        <button
-          type="button"
-          onclick="copyDefaultJsCode()"
-          class="w-full py-2.5 px-3 bg-[#0F172A] hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-xs rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition"
-        >
-          <span>📋</span>
-          <span>Copy code mặc định (JS)</span>
-        </button>
-        <p class="text-[11px] text-slate-400 leading-relaxed text-center">
-          Dán đè 2 biến <code class="font-mono text-slate-600">DEFAULT_MATERIALS</code> &amp; <code class="font-mono text-slate-600">DEFAULT_WORKS</code> trong file <code class="font-mono text-slate-600">index.html</code> trên GitHub.
-        </p>
       </div>
     </section>
 
@@ -503,43 +501,6 @@
           <span>Tải ảnh PNG</span>
         </button>
       </div>
-    </div>
-  </div>
-
-  <!-- MODAL KHÔI PHỤC DỮ LIỆU TRÊN ĐIỆN THOẠI MỚI -->
-  <div id="restoreModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-3 sm:p-4">
-    <div class="bg-white w-full max-w-md rounded-2xl p-4 sm:p-5 shadow-2xl border border-slate-100 expand-content space-y-4">
-      <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
-        <h3 class="font-extrabold text-slate-900 text-base flex items-center gap-2">
-          <span>📂</span>
-          <span>Khôi Phục Từ Tệp JSON</span>
-        </h3>
-        <button type="button" onclick="closeRestoreModal()" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center text-sm font-bold">✕</button>
-      </div>
-
-      <p class="text-xs text-slate-500 leading-relaxed">
-        Chọn tệp sao lưu <code class="font-mono text-slate-700 bg-slate-100 px-1 rounded">XD79_DinhMuc_Backup_...json</code> đã lưu trên điện thoại để nạp lại toàn bộ đơn giá và công tác cũ.
-      </p>
-
-      <label
-        for="restoreFileInput"
-        class="block w-full py-6 px-4 border-2 border-dashed border-orange-300 bg-orange-50/50 hover:bg-orange-50 rounded-2xl text-center cursor-pointer transition"
-      >
-        <div class="text-2xl mb-1.5">📄</div>
-        <div class="text-sm font-bold text-[#EA580C]">Chạm để chọn tệp sao lưu (.json)</div>
-        <div class="text-[11px] text-slate-500 mt-1">Tự động nạp dữ liệu ngay sau khi chọn tệp</div>
-        <input
-          id="restoreFileInput"
-          type="file"
-          accept=".json,application/json"
-          onchange="handleRestoreFileUpload(event)"
-          class="hidden"
-        />
-      </label>
-
-      <button type="button" onclick="closeRestoreModal()" class="w-full py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm rounded-xl transition">
-        Đóng
-      </button>
     </div>
   </div>
 
@@ -2084,49 +2045,6 @@
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
       showToast('Đã xuất tệp sao lưu .json');
-    }
-
-    function openRestoreModal() {
-      document.getElementById('restoreFileInput').value = '';
-      document.getElementById('restoreModal').classList.remove('hidden');
-    }
-
-    function closeRestoreModal() {
-      document.getElementById('restoreModal').classList.add('hidden');
-    }
-
-    function handleRestoreFileUpload(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const data = JSON.parse(e.target.result);
-          if (!data || typeof data !== 'object') {
-            throw new Error('Định dạng tệp không hợp lệ');
-          }
-          if (data.materials && typeof data.materials === 'object') {
-            materials = { ...structuredClone(DEFAULT_MATERIALS), ...data.materials };
-            savePrices();
-          }
-          if (Array.isArray(data.works) && data.works.length > 0) {
-            works = data.works;
-            saveWorks();
-          }
-          if (data.estimateMap && typeof data.estimateMap === 'object') {
-            estimateMap = data.estimateMap;
-            saveEstimateItems();
-          }
-          closeRestoreModal();
-          renderGroupChips();
-          renderAll();
-          showToast('Đã khôi phục dữ liệu thành công!');
-        } catch (err) {
-          showToast('Tệp JSON không hợp lệ hoặc bị lỗi.');
-        }
-      };
-      reader.readAsText(file);
     }
 
     function renderBadges() {
