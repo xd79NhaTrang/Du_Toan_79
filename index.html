@@ -374,26 +374,24 @@
         <span>Lưu &amp; Áp dụng bảng đơn giá</span>
       </button>
 
-      <!-- KHỐI HƯỚNG DẪN CẬP NHẬT JSON THÀNH CODE HTML LÊN GITHUB -->
+      <!-- KHỐI HƯỚNG DẪN DÀNH CHO TÁC GIẢ VIẾT APP -->
       <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 space-y-3">
         <div class="flex items-start gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-orange-50 text-[#EA580C] flex items-center justify-center shrink-0 font-bold text-lg">
-            📖
+            🛠️
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-sm">Hướng dẫn cập nhật JSON thành HTML lên GitHub</h3>
+            <h3 class="font-bold text-slate-900 text-sm">Phần này dành cho tác giả viết APP</h3>
             <p class="text-xs text-slate-500 mt-0.5 leading-relaxed">
-              Thực hiện theo các bước dưới đây để đưa định mức &amp; đơn giá mới nhất vào thẳng mã nguồn <code class="font-mono text-slate-700 bg-slate-100 px-1 rounded">index.html</code> trên GitHub:
+              Các bước cập nhật dữ liệu định mức &amp; đơn giá mới lên GitHub:
             </p>
           </div>
         </div>
 
         <ol class="text-xs text-slate-700 space-y-1.5 list-decimal pl-5 leading-relaxed bg-slate-50 p-3 rounded-xl border border-slate-100">
-          <li>Sau khi sửa xong Đơn giá / Định mức, bấm nút <b>Copy code JS</b> bên dưới (hoặc bấm <b>Lưu tệp JSON</b> để sao lưu dự phòng).</li>
-          <li>Mở kho chứa dự án của bạn trên GitHub → chọn file <code class="font-mono text-slate-900 font-bold">index.html</code> → bấm biểu tượng cây bút (<b>Edit this file</b>).</li>
-          <li>Tìm 2 biến <code class="font-mono text-slate-900 font-bold">DEFAULT_MATERIALS</code> và <code class="font-mono text-slate-900 font-bold">DEFAULT_WORKS</code>, xóa phần cũ và dán đoạn code JS vừa copy đè vào.</li>
-          <li>Đổi hậu tố phiên bản ở <code class="font-mono text-slate-900 font-bold">STORAGE_KEYS</code> (ví dụ từ <code class="font-mono text-slate-900 font-bold">V2</code> lên <code class="font-mono text-slate-900 font-bold">V3</code>) để trình duyệt máy cũ tự tải dữ liệu mới.</li>
-          <li>Cuộn xuống dưới cùng bấm <b>Commit changes...</b> → đợi khoảng 30 giây là trang web online tự cập nhật!</li>
+          <li>Bấm nút <b>Lưu tệp JSON</b> bên dưới để tải file <code class="font-mono text-slate-900 font-bold">.json</code> về máy.</li>
+          <li>Đưa file <code class="font-mono text-slate-900 font-bold">.json</code> vừa tải lên <b>Gemini</b>, yêu cầu xuất ra mã nguồn <code class="font-mono text-slate-900 font-bold">index.html</code> hoàn chỉnh.</li>
+          <li><b>Copy code HTML</b> mới nhất dán đè vào file <code class="font-mono text-slate-900 font-bold">index.html</code> trên <b>GitHub</b> rồi bấm <b>Commit changes...</b>.</li>
         </ol>
 
         <div class="grid grid-cols-2 gap-2.5">
