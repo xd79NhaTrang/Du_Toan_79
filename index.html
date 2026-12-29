@@ -405,6 +405,17 @@
             <span>Mở tệp khôi phục</span>
           </button>
         </div>
+        <button
+          type="button"
+          onclick="copyDefaultJsCode()"
+          class="w-full py-2.5 px-3 bg-[#0F172A] hover:bg-slate-800 active:scale-[0.99] text-white font-bold text-xs rounded-xl shadow-xs flex items-center justify-center gap-1.5 transition"
+        >
+          <span>📋</span>
+          <span>Copy code mặc định (JS)</span>
+        </button>
+        <p class="text-[11px] text-slate-400 leading-relaxed text-center">
+          Dán đè 2 biến <code class="font-mono text-slate-600">DEFAULT_MATERIALS</code> &amp; <code class="font-mono text-slate-600">DEFAULT_WORKS</code> trong file <code class="font-mono text-slate-600">index.html</code> trên GitHub.
+        </p>
       </div>
     </section>
 
@@ -2004,6 +2015,33 @@
       a.click();
       document.body.removeChild(a);
       showToast('Đã tải ảnh PNG');
+    }
+
+    async function copyDefaultJsCode() {
+      const codeSnippet =
+        `const DEFAULT_MATERIALS = ${JSON.stringify(materials, null, 2)};\n\n` +
+        `const DEFAULT_WORKS = ${JSON.stringify(works, null, 2)};`;
+
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(codeSnippet);
+          showToast('Đã copy code DEFAULT_MATERIALS & DEFAULT_WORKS!');
+          return;
+        }
+      } catch (err) {
+        // Fallback bên dưới
+      }
+
+      const ta = document.createElement('textarea');
+      ta.value = codeSnippet;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Đã copy code DEFAULT_MATERIALS & DEFAULT_WORKS!');
     }
 
     function downloadBackupFile() {
