@@ -91,7 +91,7 @@
           <input
             id="searchInput"
             type="text"
-            placeholder="Gõ tên/mã công tác: xây tường 100, bt200, vữa..."
+            placeholder="Gõ tên/mã công tác: xây tường 100, bt300, vữa..."
             class="w-full pl-11 pr-10 py-3 bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 rounded-xl text-sm sm:text-[15px] font-semibold focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white"
           />
           <button
@@ -112,6 +112,9 @@
           </button>
           <button type="button" onclick="applyQuickSearch('xây tường 200')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-50 active:bg-[#EA580C] active:text-white text-slate-700 text-[11px] font-semibold border border-slate-200 transition">
             Xây tường 200
+          </button>
+          <button type="button" onclick="applyQuickSearch('bt300')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-50 active:bg-[#EA580C] active:text-white text-slate-700 text-[11px] font-semibold border border-slate-200 transition">
+            Bê tông mac300
           </button>
           <button type="button" onclick="applyQuickSearch('bê tông mac 200')" class="shrink-0 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-orange-50 active:bg-[#EA580C] active:text-white text-slate-700 text-[11px] font-semibold border border-slate-200 transition">
             Bê tông mac 200
@@ -622,13 +625,13 @@
       <form id="addWorkForm" onsubmit="submitNewWork(event)" class="mt-3.5 space-y-3">
         <div>
           <label class="block text-xs font-bold text-slate-700 mb-1">Tên công tác <span class="text-rose-500">*</span></label>
-          <input id="newWorkName" type="text" required placeholder="VD: Đổ bê tông lót móng đá 4x6 M100..." class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
+          <input id="newWorkName" type="text" required placeholder="VD: Bê tông đá 1*2, mac300..." class="w-full px-3 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
         </div>
 
         <div class="grid grid-cols-3 gap-2">
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Mã hiệu <span class="text-rose-500">*</span></label>
-            <input id="newWorkCode" type="text" required placeholder="VD: bt100" class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
+            <input id="newWorkCode" type="text" required placeholder="VD: bt300" class="w-full px-2.5 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">ĐVT <span class="text-rose-500">*</span></label>
@@ -647,15 +650,10 @@
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Nhân công / 1 ĐVT (đ)</label>
-            <input id="newWorkLabor" type="number" inputmode="numeric" min="0" step="any" value="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Máy thi công / 1 ĐVT (đ)</label>
-            <input id="newWorkMachine" type="number" inputmode="numeric" min="0" step="any" value="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
-          </div>
+        <!-- Gộp chung Nhân công & Máy thi công -->
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Nhân công &amp; Máy thi công / 1 ĐVT (đ)</label>
+          <input id="newWorkLaborMachine" type="number" inputmode="numeric" min="0" step="any" value="0" class="w-full px-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#EA580C] focus:bg-white" />
         </div>
 
         <div class="space-y-2 pt-1">
@@ -693,8 +691,8 @@
       XM_PCB40: { code: 'XM_PCB40', name: 'Xi măng PCB40', unit: 'kg', price: 1650, category: 'Cát - Đá - Xi măng' },
       CAT_XAY: { code: 'CAT_XAY', name: 'Cát xây hạt trung', unit: 'm3', price: 260000, category: 'Cát - Đá - Xi măng' },
       CAT_TRAT: { code: 'CAT_TRAT', name: 'Cát trát mịn (sàng)', unit: 'm3', price: 290000, category: 'Cát - Đá - Xi măng' },
-      CAT_BT: { code: 'CAT_BT', name: 'Cát vàng đổ bê tông', unit: 'm3', price: 340000, category: 'Cát - Đá - Xi măng' },
-      DA_1X2: { code: 'DA_1X2', name: 'Đá 1x2 bê tông', unit: 'm3', price: 380000, category: 'Cát - Đá - Xi măng' },
+      CAT_BT: { code: 'CAT_BT', name: 'Cát bê tông', unit: 'm3', price: 340000, category: 'Cát - Đá - Xi măng' },
+      DA_1X2: { code: 'DA_1X2', name: 'Đá 1*2 bê tông', unit: 'm3', price: 380000, category: 'Cát - Đá - Xi măng' },
       GACH_8X8X18: { code: 'GACH_8X8X18', name: 'Gạch ống 8x8x18 (2 lỗ)', unit: 'viên', price: 1150, category: 'Gạch & Đá xây' },
       GACH_THE: { code: 'GACH_THE', name: 'Gạch đặc đất nung', unit: 'viên', price: 1350, category: 'Gạch & Đá xây' },
       GACH_LAT_50: { code: 'GACH_LAT_50', name: 'Gạch Ceramic lát nền 500x500', unit: 'm2', price: 145000, category: 'Hoàn thiện (Sơn, Gạch, Trần)' },
@@ -775,6 +773,20 @@
           { code: 'XM_PCB40', qty: 375 },
           { code: 'CAT_BT', qty: 0.43 },
           { code: 'DA_1X2', qty: 0.85 }
+        ]
+      },
+      {
+        id: 'w_bt_m300_da12',
+        code: 'bt300',
+        name: 'Bê tông đá 1*2, mac300',
+        unit: 'm3',
+        group: 'Bê tông',
+        labor: 580000,
+        machine: 160000,
+        materials: [
+          { code: 'CAT_BT', qty: 0.46 },
+          { code: 'XM_PCB40', qty: 374 },
+          { code: 'DA_1X2', qty: 0.86 }
         ]
       },
       {
@@ -899,7 +911,13 @@
         const raw = localStorage.getItem(STORAGE_KEYS.WORKS);
         if (!raw) return structuredClone(DEFAULT_WORKS);
         const parsed = JSON.parse(raw);
-        return Array.isArray(parsed) && parsed.length > 0 ? parsed : structuredClone(DEFAULT_WORKS);
+        if (!Array.isArray(parsed) || parsed.length === 0) return structuredClone(DEFAULT_WORKS);
+        // Tự động bổ sung bt300 nếu người dùng đã lưu danh sách cũ
+        if (!parsed.some((w) => w.id === 'w_bt_m300_da12' || String(w.code || '').toLowerCase() === 'bt300')) {
+          const bt300 = DEFAULT_WORKS.find((w) => w.id === 'w_bt_m300_da12');
+          if (bt300) parsed.push(structuredClone(bt300));
+        }
+        return parsed;
       } catch (err) {
         return structuredClone(DEFAULT_WORKS);
       }
@@ -956,7 +974,7 @@
         .normalize('NFD')
         .replace(/[\u0300-\u036f]/g, '')
         .replace(/đ/g, 'd')
-        .replace(/[^a-z0-9\s.]/g, ' ')
+        .replace(/[^a-z0-9\s.*]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim();
     }
@@ -986,12 +1004,14 @@
 
       const labor = Number(work.labor) || 0;
       const machine = Number(work.machine) || 0;
-      const unitPriceTotal = matCost + labor + machine;
+      const laborMachine = labor + machine;
+      const unitPriceTotal = matCost + laborMachine;
 
       return {
         matCost,
         labor,
         machine,
+        laborMachine,
         unitPriceTotal,
         matDetails
       };
@@ -1018,7 +1038,7 @@
       const aggregatedMap = {};
       let grandTotal = 0;
 
-      entries.forEach(({ work, qty, breakdown, totalCost }) => {
+      entries.forEach(({ qty, breakdown, totalCost }) => {
         grandTotal += totalCost;
         breakdown.matDetails.forEach((md) => {
           const totalMatQty = qty * md.qtyPerUnit;
@@ -1254,6 +1274,26 @@
       showToast('Đã xóa hạng mục khỏi bảng dự toán');
     }
 
+    function confirmDeleteWork(workId) {
+      const work = works.find((w) => w.id === workId);
+      if (!work) return;
+      openConfirmModal(
+        'Xóa công tác định mức?',
+        `Bạn có chắc muốn xóa công tác "[${work.code}] ${work.name}" khỏi danh sách định mức?`,
+        () => {
+          works = works.filter((w) => w.id !== workId);
+          if (estimateMap[workId]) {
+            delete estimateMap[workId];
+            saveEstimateItems();
+          }
+          saveWorks();
+          renderGroupChips();
+          renderAll();
+          showToast(`Đã xóa công tác "${work.code}"`);
+        }
+      );
+    }
+
     function toggleEstimateBreakdown(workId) {
       if (!estimateMap[workId]) return;
       estimateMap[workId].expanded = !estimateMap[workId].expanded;
@@ -1354,7 +1394,7 @@
                     onclick="toggleEstimateBreakdown('${escapeAttr(work.id)}')"
                     class="text-[11px] font-bold text-[#EA580C] hover:underline"
                   >
-                    ${expanded ? 'Thu gọn chi tiết ▲' : 'Xem chi tiết VT/NC ▼'}
+                    ${expanded ? 'Thu gọn chi tiết ▲' : 'Xem chi tiết VT / NC&M ▼'}
                   </button>
                 </div>
               </div>
@@ -1363,17 +1403,13 @@
                 expanded
                   ? `
                 <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 space-y-1.5 expand-content">
-                  <div class="flex items-center justify-between text-[11px] text-slate-600">
-                    <span>Vật tư (${formatVND(breakdown.matCost)} / ${escapeHtml(work.unit)}):</span>
-                    <span class="font-bold">${formatVND(qty * breakdown.matCost)}</span>
+                  <div class="flex items-center justify-between text-[11px] text-slate-700">
+                    <span>1. Vật tư (${formatVND(breakdown.matCost)} / ${escapeHtml(work.unit)}):</span>
+                    <span class="font-bold text-slate-900">${formatVND(qty * breakdown.matCost)}</span>
                   </div>
-                  <div class="flex items-center justify-between text-[11px] text-slate-600">
-                    <span>Nhân công (${formatVND(breakdown.labor)} / ${escapeHtml(work.unit)}):</span>
-                    <span class="font-bold">${formatVND(qty * breakdown.labor)}</span>
-                  </div>
-                  <div class="flex items-center justify-between text-[11px] text-slate-600 pb-1 border-b border-slate-200">
-                    <span>Máy thi công (${formatVND(breakdown.machine)} / ${escapeHtml(work.unit)}):</span>
-                    <span class="font-bold">${formatVND(qty * breakdown.machine)}</span>
+                  <div class="flex items-center justify-between text-[11px] text-slate-700 pb-1 border-b border-slate-200">
+                    <span>2. Nhân công &amp; Máy (${formatVND(breakdown.laborMachine)} / ${escapeHtml(work.unit)}):</span>
+                    <span class="font-bold text-slate-900">${formatVND(qty * breakdown.laborMachine)}</span>
                   </div>
                   <div class="pt-0.5">${matRowsHtml || '<div class="text-[11px] text-slate-400">Không có định mức vật tư</div>'}</div>
                 </div>
@@ -1428,24 +1464,31 @@
                   </div>
                   <h3 class="text-sm sm:text-base font-extrabold text-slate-900 mt-1 leading-snug">${escapeHtml(w.name)}</h3>
                 </div>
-                <div class="text-right shrink-0">
-                  <div class="text-sm sm:text-base font-black text-[#EA580C]">${formatVND(bd.unitPriceTotal)}</div>
-                  <div class="text-[10px] text-slate-400">Đơn giá / ${escapeHtml(w.unit)}</div>
+                <div class="flex items-start gap-2 shrink-0">
+                  <div class="text-right">
+                    <div class="text-sm sm:text-base font-black text-[#EA580C]">${formatVND(bd.unitPriceTotal)}</div>
+                    <div class="text-[10px] text-slate-400">Đơn giá / ${escapeHtml(w.unit)}</div>
+                  </div>
+                  <button
+                    type="button"
+                    onclick="confirmDeleteWork('${escapeAttr(w.id)}')"
+                    class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 active:scale-95 text-rose-600 text-[11px] font-bold border border-rose-200 transition"
+                    title="Xóa công tác"
+                  >
+                    Xóa
+                  </button>
                 </div>
               </div>
 
-              <div class="grid grid-cols-3 gap-1.5 bg-slate-50 p-2 rounded-xl border border-slate-100 text-[11px]">
+              <!-- Chia làm 2 phần: Vật tư & (Nhân công + Máy thi công chung) -->
+              <div class="grid grid-cols-2 gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-100 text-xs">
                 <div>
-                  <span class="text-slate-400 block">Vật tư</span>
+                  <span class="text-slate-400 text-[11px] block">1. Vật tư</span>
                   <span class="font-bold text-slate-800">${formatVND(bd.matCost)}</span>
                 </div>
-                <div>
-                  <span class="text-slate-400 block">Nhân công</span>
-                  <span class="font-bold text-slate-800">${formatVND(bd.labor)}</span>
-                </div>
-                <div>
-                  <span class="text-slate-400 block">Máy TC</span>
-                  <span class="font-bold text-slate-800">${formatVND(bd.machine)}</span>
+                <div class="border-l border-slate-200 pl-2.5">
+                  <span class="text-slate-400 text-[11px] block">2. Nhân công &amp; Máy TC</span>
+                  <span class="font-bold text-slate-800">${formatVND(bd.laborMachine)}</span>
                 </div>
               </div>
 
@@ -1635,8 +1678,7 @@
 
     function openAddWorkModal() {
       document.getElementById('addWorkForm').reset();
-      document.getElementById('newWorkLabor').value = '0';
-      document.getElementById('newWorkMachine').value = '0';
+      document.getElementById('newWorkLaborMachine').value = '0';
       document.getElementById('newWorkMaterialsRows').innerHTML = '';
       addNewWorkMaterialRow();
       document.getElementById('addWorkModal').classList.remove('hidden');
@@ -1683,8 +1725,7 @@
       const code = document.getElementById('newWorkCode').value.trim().toUpperCase();
       const unit = document.getElementById('newWorkUnit').value.trim();
       const group = document.getElementById('newWorkGroup').value;
-      const labor = parseFloat(document.getElementById('newWorkLabor').value) || 0;
-      const machine = parseFloat(document.getElementById('newWorkMachine').value) || 0;
+      const laborMachine = parseFloat(document.getElementById('newWorkLaborMachine').value) || 0;
 
       if (!name || !code || !unit) {
         showToast('Vui lòng nhập tên công tác, mã hiệu và ĐVT.');
@@ -1707,8 +1748,8 @@
         name,
         unit,
         group,
-        labor,
-        machine,
+        labor: laborMachine,
+        machine: 0,
         materials: matList
       };
 
